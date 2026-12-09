@@ -97,7 +97,7 @@ jobs:
             exit 0
           fi
 
-          jar=$(ls build/libs/*.jar | grep -v -- '-sources' | head -n1)
+          jar=$(ls build/libs/*.jar | grep -v -e '-sources' -e '-api' | head -n1)
 
           metadata=$(jq -nc \
             --arg changelog "$CHANGELOG" \
