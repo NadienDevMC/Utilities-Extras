@@ -1,4 +1,4 @@
-# Utilities Extras — CurseForge description
+# Utilities Extras
 
 ## Description
 
