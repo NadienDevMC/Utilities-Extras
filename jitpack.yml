@@ -1,0 +1,7 @@
+# BUILDS THE JARS JITPACK SERVES TO THE MODS THAT COMPILE AGAINST UTILITIES EXTRAS
+jdk:
+  - openjdk21
+# A TAG <mcversion>-<modversion> (EXAMPLE 1.21.1-1.0.0) IS SERVED AS
+# com.github.<user>:<repo>:<tag>, WITH THE CLASSIFIERS sources AND api
+install:
+  - ./gradlew publishToMavenLocal -x test

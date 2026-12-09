@@ -1,0 +1,6 @@
+// 1.21.1	2026-12-08T18:47:46.4793455	Utilities Extras Content Entity Tags
+ced2bde67eb35360fc99f9a702a0e7cd41c7d827 data/minecraft/tags/entity_type/aquatic.json
+ced2bde67eb35360fc99f9a702a0e7cd41c7d827 data/minecraft/tags/entity_type/can_breathe_under_water.json
+ced2bde67eb35360fc99f9a702a0e7cd41c7d827 data/minecraft/tags/entity_type/not_scary_for_pufferfish.json
+4a2a0f31107d93c50aed53a46ac7e229707b8ebd data/minecraft/tags/entity_type/zombies.json
+58748f381d8f3508e8f58a62b0d64e706b06bc78 data/utilitiesextras/tags/entity_type/nautilus_hostiles.json

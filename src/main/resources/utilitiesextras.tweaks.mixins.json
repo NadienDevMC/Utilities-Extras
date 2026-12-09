@@ -1,0 +1,28 @@
+{
+  "required": true,
+  "package": "nadiendev.utilitiesextras.mixin.tweaks",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "AeConfigMixin",
+    "FluxChunkLoadingMixin",
+    "FluxControllerHandlerMixin",
+    "FluxPlayerDataMixin",
+    "FluxTileDeviceMixin",
+    "FluxWirelessTypeMixin",
+    "PlayerKeepInventoryMixin",
+    "ServerPlayerKeepInventoryMixin",
+    "WanderingTraderSpawnerMixin"
+  ],
+  "client": [
+    "CreateWorldScreenMixin",
+    "FluxGuiMixin",
+    "FluxInventoryButtonMixin",
+    "FluxWirelessTabMixin",
+    "ImageButtonAccessor",
+    "RecipeBookComponentMixin",
+    "SeamlessLevelChangeMixin",
+    "SeamlessTransitionMixin",
+    "WorldSelectionListMixin"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}

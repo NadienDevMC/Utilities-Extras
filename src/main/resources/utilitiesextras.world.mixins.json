@@ -1,0 +1,33 @@
+{
+  "required": true,
+  "package": "nadiendev.utilitiesextras.mixin.world",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "AnvilBlockMixin",
+    "ChunkGeneratorMixin",
+    "ChunkGeneratorStructureStateMixin",
+    "ChunkMapMixin",
+    "BaseFireBlockMixin",
+    "BedBlockMixin",
+    "BucketItemMixin",
+    "CryingObsidianBlockMixin",
+    "FluidTypeMixin",
+    "EndDragonFightMixin",
+    "EndPortalFrameBlockMixin",
+    "EnderEyeItemMixin",
+    "EyeOfEnderMixin",
+    "EndPortalBlockMixin",
+    "JigsawStructureAccessor",
+    "MeteoritePlacerMixin",
+    "NetherPortalBlockMixin",
+    "PortalShapeAccessor",
+    "RegistryDataLoaderMixin",
+    "ServerLevelAccessor",
+    "StructureCheckAccessor",
+    "StructureCheckMixin",
+    "TwilightBiomeSourceMixin",
+    "TwilightOreMixin"
+  ],
+  "client": [],
+  "injectors": { "defaultRequire": 1 }
+}

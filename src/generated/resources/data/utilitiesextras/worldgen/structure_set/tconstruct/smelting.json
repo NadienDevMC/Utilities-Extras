@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "hephaestus"
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 10965368,
+    "separation": 48,
+    "spacing": 72,
+    "spread_type": "linear"
+  },
+  "structures": [
+    {
+      "structure": "utilitiesextras:tconstruct/smelting",
+      "weight": 1
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ad_astra"
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 74217133,
+    "separation": 114,
+    "spacing": 124,
+    "spread_type": "linear"
+  },
+  "structures": [
+    {
+      "structure": "utilitiesextras:ad_astra/moon_station",
+      "weight": 1
+    }
+  ]
+}

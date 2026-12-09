@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "utilitiesextras:blaze_spear",
+      "required": false
+    },
+    {
+      "id": "utilitiesextras:crystal_spear",
+      "required": false
+    },
+    {
+      "id": "utilitiesextras:infinity_spear",
+      "required": false
+    }
+  ]
+}

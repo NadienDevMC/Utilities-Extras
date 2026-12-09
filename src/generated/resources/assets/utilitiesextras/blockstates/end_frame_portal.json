@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "utilitiesextras:block/end_frame_portal_ns"
+    },
+    "axis=z": {
+      "model": "utilitiesextras:block/end_frame_portal_ew"
+    }
+  }
+}

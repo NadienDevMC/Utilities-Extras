@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "naturalist"
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 12138767,
+    "separation": 80,
+    "spacing": 90,
+    "spread_type": "linear"
+  },
+  "structures": [
+    {
+      "structure": "utilitiesextras:naturalist/egg_sand",
+      "weight": 1
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "biomesoplenty"
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 20645319,
+    "separation": 54,
+    "spacing": 74,
+    "spread_type": "linear"
+  },
+  "structures": [
+    {
+      "structure": "utilitiesextras:biomesoplenty/blood_sphare",
+      "weight": 1
+    }
+  ]
+}

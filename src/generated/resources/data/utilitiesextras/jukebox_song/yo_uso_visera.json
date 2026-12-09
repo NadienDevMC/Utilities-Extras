@@ -1,0 +1,8 @@
+{
+  "comparator_output": 7,
+  "description": {
+    "translate": "jukebox_song.utilitiesextras.yo_uso_visera"
+  },
+  "length_in_seconds": 222.8,
+  "sound_event": "utilitiesextras:music_disc.yo_uso_visera"
+}

@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "naturalist"
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 66651817,
+    "separation": 90,
+    "spacing": 100,
+    "spread_type": "linear"
+  },
+  "structures": [
+    {
+      "structure": "utilitiesextras:naturalist/teddy",
+      "weight": 1
+    }
+  ]
+}

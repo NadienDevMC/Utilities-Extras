@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mowziesmobs"
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 49562151,
+    "separation": 107,
+    "spacing": 127,
+    "spread_type": "linear"
+  },
+  "structures": [
+    {
+      "structure": "utilitiesextras:mowziesmobs/peace",
+      "weight": 1
+    }
+  ]
+}

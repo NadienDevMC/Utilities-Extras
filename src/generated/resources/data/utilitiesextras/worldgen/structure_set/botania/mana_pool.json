@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "botania"
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 85060191,
+    "separation": 55,
+    "spacing": 65,
+    "spread_type": "linear"
+  },
+  "structures": [
+    {
+      "structure": "utilitiesextras:botania/mana_pool",
+      "weight": 1
+    }
+  ]
+}

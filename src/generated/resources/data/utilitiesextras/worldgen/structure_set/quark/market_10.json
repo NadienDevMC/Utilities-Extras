@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "quark"
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 47752923,
+    "separation": 72,
+    "spacing": 82,
+    "spread_type": "linear"
+  },
+  "structures": [
+    {
+      "structure": "utilitiesextras:quark/market_10",
+      "weight": 1
+    }
+  ]
+}

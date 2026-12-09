@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "aether"
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 97413686,
+    "separation": 80,
+    "spacing": 87,
+    "spread_type": "linear"
+  },
+  "structures": [
+    {
+      "structure": "utilitiesextras:aether/cloud_gift",
+      "weight": 1
+    }
+  ]
+}

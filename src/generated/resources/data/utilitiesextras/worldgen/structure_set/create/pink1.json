@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 22833785,
+    "separation": 96,
+    "spacing": 112,
+    "spread_type": "linear"
+  },
+  "structures": [
+    {
+      "structure": "utilitiesextras:create/pink1",
+      "weight": 1
+    }
+  ]
+}

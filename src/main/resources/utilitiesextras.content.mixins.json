@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "package": "nadiendev.utilitiesextras.mixin.content",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["DrownedNautilusMixin", "SpearLungeExhaustionMixin", "SpearRepairMixin", "SpearVanillaBehaviorMixin"],
+  "client": ["CatRendererMixin", "InfinitySpearModelMixin", "LevelRendererJukeboxAccessor", "SoundBufferLibraryMixin", "SpearAttackInputMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 73237311,
+    "separation": 192,
+    "spacing": 202,
+    "spread_type": "linear"
+  },
+  "structures": [
+    {
+      "structure": "utilitiesextras:create/factory_gold",
+      "weight": 1
+    }
+  ]
+}

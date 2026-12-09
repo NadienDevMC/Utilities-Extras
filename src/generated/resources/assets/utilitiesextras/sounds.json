@@ -1,0 +1,166 @@
+{
+  "entity.nautilus.ambient": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "entity.glow_squid.ambient"
+      }
+    ],
+    "subtitle": "subtitles.utilitiesextras.nautilus.ambient"
+  },
+  "entity.nautilus.armor": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "entity.horse.armor"
+      }
+    ],
+    "subtitle": "subtitles.utilitiesextras.nautilus.armor"
+  },
+  "entity.nautilus.dash": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "item.trident.riptide_1"
+      }
+    ],
+    "subtitle": "subtitles.utilitiesextras.nautilus.dash"
+  },
+  "entity.nautilus.dash_ready": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "block.bubble_column.bubble_pop"
+      }
+    ],
+    "subtitle": "subtitles.utilitiesextras.nautilus.dash_ready"
+  },
+  "entity.nautilus.death": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "entity.turtle.death"
+      }
+    ],
+    "subtitle": "subtitles.utilitiesextras.nautilus.death"
+  },
+  "entity.nautilus.eat": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "entity.dolphin.eat"
+      }
+    ],
+    "subtitle": "subtitles.utilitiesextras.nautilus.eat"
+  },
+  "entity.nautilus.hurt": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "entity.turtle.hurt"
+      }
+    ],
+    "subtitle": "subtitles.utilitiesextras.nautilus.hurt"
+  },
+  "entity.nautilus.saddle": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "entity.horse.saddle"
+      }
+    ],
+    "subtitle": "subtitles.utilitiesextras.nautilus.saddle"
+  },
+  "entity.nautilus.swim": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "entity.turtle.swim"
+      }
+    ],
+    "subtitle": "subtitles.utilitiesextras.nautilus.swim"
+  },
+  "entity.zombie_nautilus.ambient": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "entity.drowned.ambient_water"
+      }
+    ],
+    "subtitle": "subtitles.utilitiesextras.zombie_nautilus.ambient"
+  },
+  "entity.zombie_nautilus.death": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "entity.drowned.death_water"
+      }
+    ],
+    "subtitle": "subtitles.utilitiesextras.zombie_nautilus.death"
+  },
+  "entity.zombie_nautilus.hurt": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "entity.drowned.hurt_water"
+      }
+    ],
+    "subtitle": "subtitles.utilitiesextras.zombie_nautilus.hurt"
+  },
+  "music_disc.la_marca_de_la_gorra": {
+    "sounds": [
+      {
+        "name": "utilitiesextras:records/la_marca_de_la_gorra",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.la_mujer_del_pelotero": {
+    "sounds": [
+      {
+        "name": "utilitiesextras:records/la_mujer_del_pelotero",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.manteca": {
+    "sounds": [
+      {
+        "name": "utilitiesextras:records/manteca",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.pucho_loco": {
+    "sounds": [
+      {
+        "name": "utilitiesextras:records/pucho_loco",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.quieren_bajarme": {
+    "sounds": [
+      {
+        "name": "utilitiesextras:records/quieren_bajarme",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.sos_un_boton": {
+    "sounds": [
+      {
+        "name": "utilitiesextras:records/sos_un_boton",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.yo_uso_visera": {
+    "sounds": [
+      {
+        "name": "utilitiesextras:records/yo_uso_visera",
+        "stream": true
+      }
+    ]
+  }
+}

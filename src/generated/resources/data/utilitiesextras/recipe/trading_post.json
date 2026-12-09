@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "utilitiesextras:extras_feature",
+      "feature": "tradingPost"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:book"
+    },
+    "E": {
+      "item": "minecraft:emerald"
+    },
+    "P": {
+      "item": "minecraft:oak_planks"
+    }
+  },
+  "pattern": [
+    "PEP",
+    "PBP",
+    "PPP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "utilitiesextras:trading_post"
+  }
+}

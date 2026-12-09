@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "minecraft:block/oak_planks",
+    "side": "utilitiesextras:block/trading_post_side",
+    "top": "utilitiesextras:block/trading_post_top"
+  }
+}

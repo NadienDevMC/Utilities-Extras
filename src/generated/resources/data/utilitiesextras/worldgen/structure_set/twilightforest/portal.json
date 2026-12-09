@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 44408716,
+    "separation": 84,
+    "spacing": 98,
+    "spread_type": "linear"
+  },
+  "structures": [
+    {
+      "structure": "utilitiesextras:twilightforest/portal",
+      "weight": 1
+    }
+  ]
+}

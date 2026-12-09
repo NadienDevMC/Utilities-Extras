@@ -1,0 +1,29 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "utilitiesextras:extras_feature",
+      "feature": "sonarGoggles"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "E": {
+      "item": "minecraft:ender_eye"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "pattern": [
+    "III",
+    "AEA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "utilitiesextras:sonar_goggles"
+  }
+}

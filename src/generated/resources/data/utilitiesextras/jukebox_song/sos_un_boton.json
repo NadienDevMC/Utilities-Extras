@@ -1,0 +1,8 @@
+{
+  "comparator_output": 4,
+  "description": {
+    "translate": "jukebox_song.utilitiesextras.sos_un_boton"
+  },
+  "length_in_seconds": 256.4,
+  "sound_event": "utilitiesextras:music_disc.sos_un_boton"
+}

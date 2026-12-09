@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "irons_spellbooks"
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 31166757,
+    "separation": 72,
+    "spacing": 87,
+    "spread_type": "linear"
+  },
+  "structures": [
+    {
+      "structure": "utilitiesextras:irons_spellbooks/bamboo_holy",
+      "weight": 1
+    }
+  ]
+}

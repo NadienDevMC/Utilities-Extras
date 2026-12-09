@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "utilitiesextras:extras_feature",
+      "feature": "fireExtinguisher"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "L": {
+      "item": "minecraft:lever"
+    },
+    "S": {
+      "item": "minecraft:snow_block"
+    }
+  },
+  "pattern": [
+    "IL ",
+    "ISI",
+    "III"
+  ],
+  "result": {
+    "count": 1,
+    "id": "utilitiesextras:fire_extinguisher"
+  }
+}

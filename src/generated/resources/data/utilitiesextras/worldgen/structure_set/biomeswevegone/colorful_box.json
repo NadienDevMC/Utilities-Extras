@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "biomeswevegone"
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 66161576,
+    "separation": 110,
+    "spacing": 120,
+    "spread_type": "linear"
+  },
+  "structures": [
+    {
+      "structure": "utilitiesextras:biomeswevegone/colorful_box",
+      "weight": 1
+    }
+  ]
+}

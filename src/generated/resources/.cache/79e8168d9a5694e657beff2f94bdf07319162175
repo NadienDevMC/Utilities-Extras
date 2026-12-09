@@ -1,0 +1,5 @@
+// 1.21.1	2026-12-08T19:30:49.3561078	World block states
+cf6df70429f9eb59fdda1970472a436198f6c91b assets/minecraft/blockstates/end_portal_frame.json
+914cb8fce541ef1ad654b87477587655f9837627 assets/utilitiesextras/blockstates/end_frame_portal.json
+d67af6f16b3a482868c295e5b633d61e118142c7 assets/utilitiesextras/models/block/end_frame_portal_ew.json
+d562b04be1fc15e5756b8d9efb4a82c4e560f425 assets/utilitiesextras/models/block/end_frame_portal_ns.json

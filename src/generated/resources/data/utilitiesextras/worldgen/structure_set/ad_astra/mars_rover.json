@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ad_astra"
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 89167819,
+    "separation": 95,
+    "spacing": 105,
+    "spread_type": "linear"
+  },
+  "structures": [
+    {
+      "structure": "utilitiesextras:ad_astra/mars_rover",
+      "weight": 1
+    }
+  ]
+}

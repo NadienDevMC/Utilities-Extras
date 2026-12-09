@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "irons_spellbooks"
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 18256371,
+    "separation": 32,
+    "spacing": 64,
+    "spread_type": "linear"
+  },
+  "structures": [
+    {
+      "structure": "utilitiesextras:irons_spellbooks/fire_mud",
+      "weight": 1
+    }
+  ]
+}

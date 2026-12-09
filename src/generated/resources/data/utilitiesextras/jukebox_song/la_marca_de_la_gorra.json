@@ -1,0 +1,8 @@
+{
+  "comparator_output": 5,
+  "description": {
+    "translate": "jukebox_song.utilitiesextras.la_marca_de_la_gorra"
+  },
+  "length_in_seconds": 220.3,
+  "sound_event": "utilitiesextras:music_disc.la_marca_de_la_gorra"
+}

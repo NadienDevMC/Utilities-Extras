@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 89209484,
+    "separation": 64,
+    "spacing": 74,
+    "spread_type": "linear"
+  },
+  "structures": [
+    {
+      "structure": "utilitiesextras:create/life_monument",
+      "weight": 1
+    }
+  ]
+}

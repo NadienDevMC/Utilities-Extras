@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ad_astra"
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 10304676,
+    "separation": 44,
+    "spacing": 54,
+    "spread_type": "linear"
+  },
+  "structures": [
+    {
+      "structure": "utilitiesextras:ad_astra/mars_ice",
+      "weight": 1
+    }
+  ]
+}

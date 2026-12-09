@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 87458245,
+    "separation": 184,
+    "spacing": 192,
+    "spread_type": "linear"
+  },
+  "structures": [
+    {
+      "structure": "utilitiesextras:create/factory_iron",
+      "weight": 1
+    }
+  ]
+}

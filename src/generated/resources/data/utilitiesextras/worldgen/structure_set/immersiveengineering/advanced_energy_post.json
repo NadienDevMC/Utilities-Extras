@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersiveengineering"
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 39588031,
+    "separation": 54,
+    "spacing": 74,
+    "spread_type": "linear"
+  },
+  "structures": [
+    {
+      "structure": "utilitiesextras:immersiveengineering/advanced_energy_post",
+      "weight": 1
+    }
+  ]
+}

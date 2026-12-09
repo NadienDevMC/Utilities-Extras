@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "naturalist"
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 21796574,
+    "separation": 100,
+    "spacing": 120,
+    "spread_type": "linear"
+  },
+  "structures": [
+    {
+      "structure": "utilitiesextras:naturalist/more_box",
+      "weight": 1
+    }
+  ]
+}

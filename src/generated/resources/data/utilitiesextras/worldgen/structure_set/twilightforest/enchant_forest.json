@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 31122180,
+    "separation": 88,
+    "spacing": 94,
+    "spread_type": "linear"
+  },
+  "structures": [
+    {
+      "structure": "utilitiesextras:twilightforest/enchant_forest",
+      "weight": 1
+    }
+  ]
+}

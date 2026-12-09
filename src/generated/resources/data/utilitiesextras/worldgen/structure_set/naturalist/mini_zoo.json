@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "naturalist"
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 64566338,
+    "separation": 120,
+    "spacing": 137,
+    "spread_type": "linear"
+  },
+  "structures": [
+    {
+      "structure": "utilitiesextras:naturalist/mini_zoo",
+      "weight": 1
+    }
+  ]
+}

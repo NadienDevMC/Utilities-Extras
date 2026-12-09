@@ -1,0 +1,8 @@
+{
+  "comparator_output": 3,
+  "description": {
+    "translate": "jukebox_song.utilitiesextras.pucho_loco"
+  },
+  "length_in_seconds": 301.6,
+  "sound_event": "utilitiesextras:music_disc.pucho_loco"
+}

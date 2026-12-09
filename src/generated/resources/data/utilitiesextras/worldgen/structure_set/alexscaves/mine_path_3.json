@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alexscaves"
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 34097584,
+    "separation": 18,
+    "spacing": 24,
+    "spread_type": "linear"
+  },
+  "structures": [
+    {
+      "structure": "utilitiesextras:alexscaves/mine_path_3",
+      "weight": 1
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "botania"
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 60020961,
+    "separation": 65,
+    "spacing": 72,
+    "spread_type": "linear"
+  },
+  "structures": [
+    {
+      "structure": "utilitiesextras:botania/mini_sapling",
+      "weight": 1
+    }
+  ]
+}

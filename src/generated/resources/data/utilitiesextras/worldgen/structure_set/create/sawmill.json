@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 33230008,
+    "separation": 78,
+    "spacing": 86,
+    "spread_type": "linear"
+  },
+  "structures": [
+    {
+      "structure": "utilitiesextras:create/sawmill",
+      "weight": 1
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "utilitiesextras:extras_feature",
+      "feature": "rainMuffler"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:water_bucket"
+    },
+    "W": {
+      "item": "minecraft:white_wool"
+    }
+  },
+  "pattern": [
+    "WWW",
+    "WBW",
+    "WWW"
+  ],
+  "result": {
+    "count": 1,
+    "id": "utilitiesextras:rain_muffler"
+  }
+}

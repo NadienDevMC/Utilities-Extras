@@ -1,0 +1,8 @@
+{
+  "comparator_output": 2,
+  "description": {
+    "translate": "jukebox_song.utilitiesextras.la_mujer_del_pelotero"
+  },
+  "length_in_seconds": 199.1,
+  "sound_event": "utilitiesextras:music_disc.la_mujer_del_pelotero"
+}

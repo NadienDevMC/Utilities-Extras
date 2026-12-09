@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 30831739,
+    "separation": 68,
+    "spacing": 74,
+    "spread_type": "linear"
+  },
+  "structures": [
+    {
+      "structure": "utilitiesextras:twilightforest/tree_tw",
+      "weight": 1
+    }
+  ]
+}

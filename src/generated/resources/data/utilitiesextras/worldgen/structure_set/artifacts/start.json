@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "artifacts"
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 88689826,
+    "separation": 44,
+    "spacing": 64,
+    "spread_type": "linear"
+  },
+  "structures": [
+    {
+      "structure": "utilitiesextras:artifacts/start",
+      "weight": 1
+    }
+  ]
+}

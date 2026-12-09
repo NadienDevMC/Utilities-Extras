@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "botania"
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 38555507,
+    "separation": 42,
+    "spacing": 53,
+    "spread_type": "linear"
+  },
+  "structures": [
+    {
+      "structure": "utilitiesextras:botania/botania_house",
+      "weight": 1
+    }
+  ]
+}

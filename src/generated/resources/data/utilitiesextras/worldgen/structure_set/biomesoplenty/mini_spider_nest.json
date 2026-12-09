@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "biomesoplenty"
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 62649837,
+    "separation": 54,
+    "spacing": 64,
+    "spread_type": "linear"
+  },
+  "structures": [
+    {
+      "structure": "utilitiesextras:biomesoplenty/mini_spider_nest",
+      "weight": 1
+    }
+  ]
+}

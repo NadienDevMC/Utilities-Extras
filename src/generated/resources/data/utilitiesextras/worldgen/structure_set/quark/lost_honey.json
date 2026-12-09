@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "quark"
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 27752923,
+    "separation": 62,
+    "spacing": 74,
+    "spread_type": "linear"
+  },
+  "structures": [
+    {
+      "structure": "utilitiesextras:quark/lost_honey",
+      "weight": 1
+    }
+  ]
+}

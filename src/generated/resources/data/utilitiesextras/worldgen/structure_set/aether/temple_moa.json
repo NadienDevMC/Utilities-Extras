@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "aether"
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 27213322,
+    "separation": 140,
+    "spacing": 157,
+    "spread_type": "linear"
+  },
+  "structures": [
+    {
+      "structure": "utilitiesextras:aether/temple_moa",
+      "weight": 1
+    }
+  ]
+}

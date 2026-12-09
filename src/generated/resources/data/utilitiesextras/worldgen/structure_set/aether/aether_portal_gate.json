@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "aether"
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 28213222,
+    "separation": 120,
+    "spacing": 137,
+    "spread_type": "linear"
+  },
+  "structures": [
+    {
+      "structure": "utilitiesextras:aether/aether_portal_gate",
+      "weight": 1
+    }
+  ]
+}

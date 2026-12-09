@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "artifacts"
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 50819352,
+    "separation": 32,
+    "spacing": 48,
+    "spread_type": "linear"
+  },
+  "structures": [
+    {
+      "structure": "utilitiesextras:artifacts/lost_campfire",
+      "weight": 1
+    }
+  ]
+}

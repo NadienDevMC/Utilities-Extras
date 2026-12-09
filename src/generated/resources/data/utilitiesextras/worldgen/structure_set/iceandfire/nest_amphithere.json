@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "iceandfire"
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 14988670,
+    "separation": 84,
+    "spacing": 94,
+    "spread_type": "linear"
+  },
+  "structures": [
+    {
+      "structure": "utilitiesextras:iceandfire/nest_amphithere",
+      "weight": 1
+    }
+  ]
+}

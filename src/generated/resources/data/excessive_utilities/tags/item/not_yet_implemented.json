@@ -1,0 +1,7 @@
+{
+  "remove": [
+    "excessive_utilities:indexer",
+    "excessive_utilities:indexer_remote"
+  ],
+  "values": []
+}

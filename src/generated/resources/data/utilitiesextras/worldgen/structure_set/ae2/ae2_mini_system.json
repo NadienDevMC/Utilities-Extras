@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 62543422,
+    "separation": 10,
+    "spacing": 24,
+    "spread_type": "linear"
+  },
+  "structures": [
+    {
+      "structure": "utilitiesextras:ae2/ae2_mini_system",
+      "weight": 1
+    }
+  ]
+}

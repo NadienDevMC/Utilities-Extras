@@ -1,0 +1,284 @@
+plugins {
+    id 'java-library'
+    id 'idea'
+    id 'maven-publish'
+    id 'net.neoforged.moddev' version '2.0.148'
+}
+
+version = "${minecraft_version}-${mod_version}-${tag_lanzador}"
+group = mod_group_id
+base {
+    archivesName = mod_named
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+// Genera también el jar de fuentes (-sources.jar)
+java.withSourcesJar()
+
+neoForge {
+    version = neo_version
+
+    parchment {
+        minecraftVersion = project.property('neogradle.subsystems.parchment.minecraftVersion')
+        mappingsVersion = project.property('neogradle.subsystems.parchment.mappingsVersion')
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+        }
+    }
+
+    runs {
+        configureEach {
+            systemProperty 'forge.logging.console.level', 'info'
+            jvmArgument '-Xmx2G'
+            gameDirectory = project.file('runs/client')
+        }
+        client {
+            client()
+        }
+        server {
+            server()
+            programArgument '--nogui'
+        }
+        data {
+            data()
+            programArguments.addAll '--mod', mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
+        }
+    }
+}
+
+sourceSets.main.resources {
+    srcDir 'src/generated/resources'
+    exclude '.cache'
+}
+
+repositories {
+    mavenCentral()
+
+    maven {
+        name = 'BlameJared' // JEI, MezzConfig, MezzConfig GUI
+        url = 'https://maven.blamejared.com'
+        content {
+            includeGroup 'mezz.jei'
+            includeGroup 'net.mezzdev.config'
+        }
+    }
+
+    maven {
+        name = 'FTB' // FTB Library, FTB Teams, FTB Chunks
+        url = 'https://maven.ftb.dev/releases'
+        content { includeGroup 'dev.ftb.mods' }
+    }
+
+    maven {
+        name = 'Architectury'
+        url = 'https://maven.architectury.dev'
+        content { includeGroup 'dev.architectury' }
+    }
+
+    maven {
+        name = 'CaffeineMC' // Sodium
+        url = 'https://maven.caffeinemc.net/releases'
+        content { includeGroup 'net.caffeinemc' }
+    }
+
+    maven {
+        name = 'Latvian' // Excessive Utilities, Aaron Lib
+        url = 'https://maven.latvian.dev/releases'
+        content { includeGroup 'dev.aaronhowser.mods' }
+    }
+
+    maven {
+        name = 'KotlinForForge'
+        url = 'https://thedarkcolour.github.io/KotlinForForge/'
+        content { includeGroup 'thedarkcolour' }
+    }
+
+    maven {
+        name = 'IllusiveSoulworks' // Curios
+        url = 'https://maven.theillusivec4.top/'
+        content { includeGroup 'top.theillusivec4.curios' }
+    }
+
+    maven {
+        name = 'CurseMaven'
+        url = 'https://cursemaven.com'
+        content { includeGroup 'curse.maven' }
+    }
+}
+
+configurations {
+    sodiumBundle { transitive = false }
+}
+
+dependencies {
+    // NeoForge: lo añade ModDevGradle con neoForge.version (bloque de arriba)
+
+    // excessive utilities (requerido: energía GP, tuberías e indexador)
+    implementation("dev.aaronhowser.mods:excessive-utilities-${minecraft_version}:${excessive_utilities_version}-build.${excessive_utilities_build}") { transitive = false }
+
+    // kotlin for forge (lo pide excessive utilities)
+    implementation "thedarkcolour:kotlinforforge-neoforge:${kotlinforforge_version}"
+
+    // aaron lib (lo pide excessive utilities)
+    runtimeOnly("dev.aaronhowser.mods:aaron-${minecraft_version}:${aaron_lib_version}") { transitive = false }
+
+    // curios (lo pide excessive utilities)
+    runtimeOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}"
+
+    // jei
+    compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
+    compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
+    runtimeOnly "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
+
+    // mezzconfig y mezzconfig gui (opcionales; la GUI lee sola nuestras ModConfigSpec, no hace falta compilar contra ellos)
+    runtimeOnly "net.mezzdev.config:mezz_config-${minecraft_version}-neoforge:${mezz_config_version}"
+    runtimeOnly "net.mezzdev.config:mezz_config_gui-${minecraft_version}-neoforge:mc${minecraft_version}-${mezz_config_gui_version}"
+
+    // architectury (lo pide FTB)
+    compileOnly "dev.architectury:architectury-neoforge:${architectury_version}"
+
+    // ftb library
+    compileOnly("dev.ftb.mods:ftb-library-neoforge:${ftb_library_version}") { transitive = false }
+
+    // ftb teams
+    compileOnly("dev.ftb.mods:ftb-teams-neoforge:${ftb_teams_version}") { transitive = false }
+
+    // ftb chunks
+    compileOnly("dev.ftb.mods:ftb-chunks-neoforge:${ftb_chunks_version}") { transitive = false }
+
+    // Solo para probar en runClient
+    // architectury
+    runtimeOnly "dev.architectury:architectury-neoforge:${architectury_version}"
+
+    // ftb library (runtime)
+    runtimeOnly("dev.ftb.mods:ftb-library-neoforge:${ftb_library_version}") { transitive = false }
+
+    // ftb teams (runtime)
+    runtimeOnly("dev.ftb.mods:ftb-teams-neoforge:${ftb_teams_version}") { transitive = false }
+
+    // ftb chunks (runtime)
+    runtimeOnly("dev.ftb.mods:ftb-chunks-neoforge:${ftb_chunks_version}") { transitive = false }
+
+    // applied energistics 2
+    runtimeOnly("org.appliedenergistics:appliedenergistics2:${ae2_version}") { transitive = false }
+
+    // guideme (lo pide AE2)
+    runtimeOnly("org.appliedenergistics:guideme:${guideme_version}") { transitive = false }
+
+    // twilight forest
+    runtimeOnly "curse.maven:twilightforest-${twilightforest_id}:${twilightforest_file_id}"
+
+    // hephaestus
+    runtimeOnly "curse.maven:hephaestus-${hephaestus_id}:${hephaestus_file_id}"
+
+    // hephaestus tools
+    runtimeOnly "curse.maven:hephaestus-tools-${hephaestus_tools_id}:${hephaestus_tools_file_id}"
+
+    // athena (lo pide hephaestus)
+    runtimeOnly "curse.maven:athena-${athena_id}:${athena_file_id}"
+
+    // player animation library (lo pide hephaestus tools)
+    runtimeOnly "curse.maven:player-animation-library-${player_animation_library_id}:${player_animation_library_file_id}"
+
+    // flux networks
+    compileOnly "curse.maven:fluxnetworks-${fluxnetworks_id}:${fluxnetworks_file_id}"
+    runtimeOnly "curse.maven:fluxnetworks-${fluxnetworks_id}:${fluxnetworks_file_id}"
+
+    // spear core (requerido: todas las lanzas)
+    implementation "curse.maven:spearcore-${spearcore_id}:${spearcore_file_id}"
+
+    // re-avaritia
+    runtimeOnly "curse.maven:avaritia-${avaritia_id}:${avaritia_file_id}"
+
+    // sodium (solo para probar la vista de portales en runClient)
+    sodiumBundle "net.caffeinemc:sodium-neoforge:${sodium_version}"
+
+    // iris (API para saber si hay un shaderpack; en runClient para probarlo)
+    compileOnly "curse.maven:irisshaders-${iris_id}:${iris_file_id}"
+    runtimeOnly "curse.maven:irisshaders-${iris_id}:${iris_file_id}"
+
+    // jade (marca de las lanzas de Avaritia)
+    compileOnly "curse.maven:jade-${jade_id}:${jade_file_id}"
+    runtimeOnly "curse.maven:jade-${jade_id}:${jade_file_id}"
+}
+
+// Sodium trae un jar envoltorio que no carga desde el classpath: se copia a mods como en una instancia normal
+def devMods = tasks.register('devMods', Copy) {
+    from configurations.sodiumBundle
+    into file('runs/client/mods')
+}
+tasks.matching { it.name in ['runClient', 'runData'] }.configureEach { dependsOn devMods }
+
+tasks.withType(ProcessResources).configureEach {
+    var replaceProperties = [
+            update_json_url  : curseforge_project_id
+                    ? "updateJSONURL = \"https://curseupdate.com/${curseforge_project_id}/${mod_id}?ml=neoforge\""
+                    : "",
+            minecraft_version: minecraft_version,
+            neo_version      : neo_version,
+            loader_version   : loader_version,
+            mod_id           : mod_id,
+            mod_name         : mod_name,
+            mod_version      : mod_version,
+            mod_license      : mod_license,
+            mod_authors      : mod_authors,
+            mod_description  : mod_description,
+            jei_version         : jei_version,
+            mezz_config_version    : mezz_config_version,
+            mezz_config_gui_version: mezz_config_gui_version,
+            architectury_version: architectury_version,
+            ftb_library_version : ftb_library_version,
+            ftb_teams_version   : ftb_teams_version,
+            ftb_chunks_version  : ftb_chunks_version,
+            ae2_version              : ae2_version,
+            twilightforest_version   : twilightforest_version,
+            hephaestus_version       : hephaestus_version,
+            hephaestus_tools_version : hephaestus_tools_version,
+            fluxnetworks_version     : fluxnetworks_version,
+            avaritia_version         : avaritia_version,
+            jade_version             : jade_version,
+            spearcore_version        : spearcore_version,
+            excessive_utilities_version: excessive_utilities_version,
+    ]
+    inputs.properties replaceProperties
+    filesMatching(['META-INF/neoforge.mods.toml']) {
+        expand replaceProperties
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
+
+// Ni los .nbt de estructuras ni los .bbmodel entran en ningún jar
+tasks.withType(Jar).configureEach {
+    exclude 'data/*/structure/**/*.nbt', '**/*.bbmodel'
+}
+
+// Jar de la API (-api.jar): solo el paquete nadiendev.utilitiesextras.api
+tasks.register('apiJar', Jar) {
+    archiveClassifier = 'api'
+    from sourceSets.main.output
+    from sourceSets.main.allJava
+    include 'nadiendev/utilitiesextras/api/**'
+}
+
+tasks.named('assemble') {
+    dependsOn tasks.named('apiJar')
+}
+
+// Lo que sirve JitPack: jar del mod, -sources y -api
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            artifactId = mod_named
+            artifact tasks.named('jar')
+            artifact tasks.named('sourcesJar')
+            artifact tasks.named('apiJar')
+        }
+    }
+}

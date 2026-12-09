@@ -1,0 +1,10 @@
+{
+  "required": true,
+  "package": "nadiendev.utilitiesextras.mixin.bosses",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "EndDragonFightKillMixin"
+  ],
+  "client": [],
+  "injectors": { "defaultRequire": 1 }
+}

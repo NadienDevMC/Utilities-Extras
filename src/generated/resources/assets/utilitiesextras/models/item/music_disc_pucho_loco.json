@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "utilitiesextras:item/music_disc_pucho_loco"
+  }
+}

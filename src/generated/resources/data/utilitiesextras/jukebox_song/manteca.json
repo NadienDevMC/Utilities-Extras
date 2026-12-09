@@ -1,0 +1,8 @@
+{
+  "comparator_output": 1,
+  "description": {
+    "translate": "jukebox_song.utilitiesextras.manteca"
+  },
+  "length_in_seconds": 73.6,
+  "sound_event": "utilitiesextras:music_disc.manteca"
+}

@@ -1,0 +1,157 @@
+modLoader = "javafml"
+loaderVersion = "${loader_version}"
+license = "${mod_license}"
+
+[[mods]]
+    logoFile = "logo.png"
+    modId = "${mod_id}"
+    version = "${mod_version}"
+    displayName = "${mod_name}"
+    authors = "${mod_authors}"
+    description = "${mod_description}"
+    # Comprobador de actualizaciones de NeoForge (se rellena al poner curseforge_project_id)
+    ${update_json_url}
+
+[[mixins]]
+    config = "utilitiesextras.bosses.mixins.json"
+
+[[mixins]]
+    config = "utilitiesextras.world.mixins.json"
+
+[[mixins]]
+    config = "utilitiesextras.tweaks.mixins.json"
+
+[[mixins]]
+    config = "utilitiesextras.client.mixins.json"
+
+[[mixins]]
+    config = "utilitiesextras.content.mixins.json"
+
+[[mixins]]
+    config = "utilitiesextras.map.mixins.json"
+
+[[dependencies.${mod_id}]]
+    modId = "neoforge"
+    type = "required"
+    versionRange = "[${neo_version},)"
+    ordering = "NONE"
+    side = "BOTH"
+
+[[dependencies.${mod_id}]]
+    modId = "minecraft"
+    type = "required"
+    versionRange = "[${minecraft_version},)"
+    ordering = "NONE"
+    side = "BOTH"
+
+[[dependencies.${mod_id}]]
+    modId = "jei"
+    type = "optional"
+    versionRange = "[${jei_version},)"
+    ordering = "AFTER"
+    side = "BOTH"
+
+[[dependencies.${mod_id}]]
+    modId = "mezz_config"
+    type = "optional"
+    versionRange = "[${mezz_config_version},)"
+    ordering = "AFTER"
+    side = "BOTH"
+
+[[dependencies.${mod_id}]]
+    modId = "mezz_config_gui"
+    type = "optional"
+    versionRange = "[${mezz_config_gui_version},)"
+    ordering = "AFTER"
+    side = "CLIENT"
+
+[[dependencies.${mod_id}]]
+    modId = "architectury"
+    type = "optional"
+    versionRange = "[${architectury_version},)"
+    ordering = "AFTER"
+    side = "BOTH"
+
+[[dependencies.${mod_id}]]
+    modId = "ftblibrary"
+    type = "optional"
+    versionRange = "[${ftb_library_version},)"
+    ordering = "AFTER"
+    side = "BOTH"
+
+[[dependencies.${mod_id}]]
+    modId = "ftbteams"
+    type = "optional"
+    versionRange = "[${ftb_teams_version},)"
+    ordering = "AFTER"
+    side = "BOTH"
+
+[[dependencies.${mod_id}]]
+    modId = "ftbchunks"
+    type = "optional"
+    versionRange = "[${ftb_chunks_version},)"
+    ordering = "AFTER"
+    side = "BOTH"
+
+[[dependencies.${mod_id}]]
+    modId = "ae2"
+    type = "optional"
+    versionRange = "[${ae2_version},)"
+    ordering = "AFTER"
+    side = "BOTH"
+
+[[dependencies.${mod_id}]]
+    modId = "twilightforest"
+    type = "optional"
+    versionRange = "[${twilightforest_version},)"
+    ordering = "AFTER"
+    side = "BOTH"
+
+[[dependencies.${mod_id}]]
+    modId = "hephaestus"
+    type = "optional"
+    versionRange = "[${hephaestus_version},)"
+    ordering = "AFTER"
+    side = "BOTH"
+
+[[dependencies.${mod_id}]]
+    modId = "hephaestus_tools"
+    type = "optional"
+    versionRange = "[${hephaestus_tools_version},)"
+    ordering = "AFTER"
+    side = "BOTH"
+
+[[dependencies.${mod_id}]]
+    modId = "fluxnetworks"
+    type = "optional"
+    versionRange = "[${fluxnetworks_version},)"
+    ordering = "AFTER"
+    side = "BOTH"
+
+[[dependencies.${mod_id}]]
+    modId = "avaritia"
+    type = "optional"
+    versionRange = "[${avaritia_version},)"
+    ordering = "AFTER"
+    side = "BOTH"
+
+[[dependencies.${mod_id}]]
+    modId = "jade"
+    type = "optional"
+    versionRange = "[${jade_version},)"
+    ordering = "AFTER"
+    side = "BOTH"
+
+[[dependencies.${mod_id}]]
+    modId = "spearcore"
+    type = "required"
+    versionRange = "[${spearcore_version},)"
+    ordering = "AFTER"
+    side = "BOTH"
+
+[[dependencies.${mod_id}]]
+    modId = "excessive_utilities"
+    type = "required"
+    versionRange = "[${excessive_utilities_version},)"
+    ordering = "AFTER"
+    side = "BOTH"

@@ -1,0 +1,12 @@
+{
+  "required": false,
+  "package": "nadiendev.utilitiesextras.mixin.map",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [],
+  "client": [
+    "EntityMapIconMixin",
+    "FtbChunksClientMixin",
+    "MapTileWidgetMixin"
+  ],
+  "injectors": { "defaultRequire": 0 }
+}

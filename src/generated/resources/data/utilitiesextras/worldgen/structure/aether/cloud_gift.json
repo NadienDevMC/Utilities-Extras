@@ -1,0 +1,20 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "aether"
+    }
+  ],
+  "type": "minecraft:jigsaw",
+  "biomes": "#utilitiesextras:has_structure/aether/cloud_gift",
+  "max_distance_from_center": 128,
+  "size": 1,
+  "spawn_overrides": {},
+  "start_height": {
+    "absolute": 150
+  },
+  "start_pool": "utilitiesextras:aether/cloud_gift",
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "use_expansion_hack": false
+}

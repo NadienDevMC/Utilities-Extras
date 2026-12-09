@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "quark"
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 74525613,
+    "separation": 50,
+    "spacing": 64,
+    "spread_type": "linear"
+  },
+  "structures": [
+    {
+      "structure": "utilitiesextras:quark/mud_parkour",
+      "weight": 1
+    }
+  ]
+}

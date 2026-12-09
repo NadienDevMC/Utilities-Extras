@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ars_nouveau"
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 90918032,
+    "separation": 77,
+    "spacing": 88,
+    "spread_type": "linear"
+  },
+  "structures": [
+    {
+      "structure": "utilitiesextras:ars_nouveau/forest_magic",
+      "weight": 1
+    }
+  ]
+}

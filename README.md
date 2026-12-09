@@ -1,2 +1,8 @@
-# Utilities-Extras
-Utility mod for modpacks: spawns Overworld structures in other dimensions, anvil disenchanting, HUDs, quality-of-life toggles, portal tweaks and new items.
+# Utilities Extras
+
+Utility mod for modpacks (Minecraft 1.21.1, NeoForge).
+
+## Notes
+
+- Requires **Spear Core** and **Excessive Utilities**.
+- Compat structure templates (`.nbt`) are not included in the jar.

@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alexscaves"
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 45097384,
+    "separation": 4,
+    "spacing": 10,
+    "spread_type": "linear"
+  },
+  "structures": [
+    {
+      "structure": "utilitiesextras:alexscaves/nuke_trap",
+      "weight": 1
+    }
+  ]
+}

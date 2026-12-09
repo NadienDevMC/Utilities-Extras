@@ -1,0 +1,32 @@
+# eclipse
+bin
+*.launch
+.settings
+.metadata
+.classpath
+.project
+
+# idea
+out
+*.ipr
+*.iws
+*.iml
+.idea
+
+# gradle
+build
+.gradle
+
+# other
+eclipse
+run
+runs
+run-data
+
+repo
+# estructuras y modelos de Blockbench
+src/**/data/*/structure/**/*.nbt
+*.bbmodel
+# material de trabajo
+continuar.md
+texturas_propuestas

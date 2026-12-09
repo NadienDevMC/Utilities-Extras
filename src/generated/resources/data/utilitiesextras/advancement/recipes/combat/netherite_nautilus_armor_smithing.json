@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "utilitiesextras:content_feature",
+      "feature": "nautilus"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_netherite_ingot": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:ingots/netherite"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "utilitiesextras:netherite_nautilus_armor_smithing"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_netherite_ingot"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "utilitiesextras:netherite_nautilus_armor_smithing"
+    ]
+  }
+}

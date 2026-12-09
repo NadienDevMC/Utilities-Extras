@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "biomesoplenty"
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 55729833,
+    "separation": 56,
+    "spacing": 74,
+    "spread_type": "linear"
+  },
+  "structures": [
+    {
+      "structure": "utilitiesextras:biomesoplenty/large_rose_crystal",
+      "weight": 1
+    }
+  ]
+}

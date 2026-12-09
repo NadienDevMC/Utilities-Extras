@@ -1,0 +1,22 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "utilitiesextras:content_feature",
+      "feature": "nautilus"
+    }
+  ],
+  "type": "minecraft:smithing_transform",
+  "addition": {
+    "tag": "c:ingots/netherite"
+  },
+  "base": {
+    "item": "utilitiesextras:diamond_nautilus_armor"
+  },
+  "result": {
+    "count": 1,
+    "id": "utilitiesextras:netherite_nautilus_armor"
+  },
+  "template": {
+    "item": "minecraft:netherite_upgrade_smithing_template"
+  }
+}

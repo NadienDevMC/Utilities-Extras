@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ars_nouveau"
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 70459707,
+    "separation": 50,
+    "spacing": 67,
+    "spread_type": "linear"
+  },
+  "structures": [
+    {
+      "structure": "utilitiesextras:ars_nouveau/ritual",
+      "weight": 1
+    }
+  ]
+}

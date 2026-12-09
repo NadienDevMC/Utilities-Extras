@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "biomesoplenty"
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 62829690,
+    "separation": 48,
+    "spacing": 62,
+    "spread_type": "linear"
+  },
+  "structures": [
+    {
+      "structure": "utilitiesextras:biomesoplenty/bramble_house",
+      "weight": 1
+    }
+  ]
+}

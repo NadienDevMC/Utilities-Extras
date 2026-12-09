@@ -1,0 +1,4 @@
+{
+  "parent": "minecraft:block/repeater_2tick",
+  "render_type": "minecraft:cutout"
+}

@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alexsmobs"
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 75328789,
+    "separation": 100,
+    "spacing": 129,
+    "spread_type": "linear"
+  },
+  "structures": [
+    {
+      "structure": "utilitiesextras:alexsmobs/zoo",
+      "weight": 1
+    }
+  ]
+}

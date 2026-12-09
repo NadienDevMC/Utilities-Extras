@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alexscaves"
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 59998906,
+    "separation": 5,
+    "spacing": 10,
+    "spread_type": "linear"
+  },
+  "structures": [
+    {
+      "structure": "utilitiesextras:alexscaves/hmmm",
+      "weight": 1
+    }
+  ]
+}
