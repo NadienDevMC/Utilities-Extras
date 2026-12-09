@@ -110,9 +110,24 @@ jobs:
               relations: {projects: [{slug: $dep1, type: "requiredDependency"}, {slug: $dep2, type: "requiredDependency"}]}}')
 
           echo "Uploading $jar to CurseForge as a $RELEASE_TYPE for NeoForge $MC"
-          curl -sS --fail-with-body -X POST \
+          response=$(curl -sS --fail-with-body -X POST \
             "https://minecraft.curseforge.com/api/projects/$CURSEFORGE_PROJECT_ID/upload-file" \
             -H "X-Api-Token: $CURSEFORGE_TOKEN" \
-            --form-string "metadata=$metadata" -F "file=@$jar"
-          echo
+            --form-string "metadata=$metadata" -F "file=@$jar")
+          echo "$response"
           git push origin "HEAD:$marker"
+
+          # The API jar goes up as an additional file of the main jar (the main file is always the mod jar)
+          parent=$(echo "$response" | jq -r '.id // empty')
+          api=$(ls build/libs/*-api.jar 2>/dev/null | head -n1 || true)
+          if [ -n "$parent" ] && [ -n "$api" ]; then
+            extra=$(jq -nc --argjson parent "$parent" --arg changelog "$CHANGELOG" --arg type "$RELEASE_TYPE" \
+              '{parentFileID: $parent, changelog: $changelog, changelogType: "markdown", releaseType: $type}')
+            echo "Uploading $api as an additional file of $parent"
+            curl -sS --fail-with-body -X POST \
+              "https://minecraft.curseforge.com/api/projects/$CURSEFORGE_PROJECT_ID/upload-file" \
+              -H "X-Api-Token: $CURSEFORGE_TOKEN" \
+              --form-string "metadata=$extra" -F "file=@$api" \
+              || echo "The additional API file could not be attached; the main file is already published"
+            echo
+          fi
