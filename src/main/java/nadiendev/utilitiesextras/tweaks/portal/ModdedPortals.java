@@ -5,6 +5,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
@@ -52,7 +53,7 @@ public final class ModdedPortals {
     public static boolean isModdedPortal(BlockState state) {
         Block block = state.getBlock();
         if (block == Blocks.NETHER_PORTAL || block == Blocks.END_PORTAL || block == Blocks.END_GATEWAY
-                || !(block instanceof Portal || state.is(TAG))) {
+                || !(block instanceof Portal || state.is(TAG) || state.is(BlockTags.PORTALS))) {
             return false;
         }
         // Un portal apagado no lleva a ningún sitio

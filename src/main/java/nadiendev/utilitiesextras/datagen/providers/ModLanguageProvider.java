@@ -681,6 +681,16 @@ public class ModLanguageProvider extends LanguageProvider {
                 "Arreglo de enlace de portales del End",
                 "Arreglo de enlace de portales del End",
                 "Arreglo de enlace de portales del End");
+        text("utilitiesextras.configuration.twilightBotaniaFlora",
+                "Botania flora in the Twilight Forest",
+                "Flora de Botania en el Bosque Crepuscular",
+                "Flora de Botania en el Bosque Crepuscular",
+                "Flora de Botania en el Bosque Crepuscular");
+        text("utilitiesextras.configuration.twilightBotaniaFlora.tooltip",
+                "Botania mystical flowers and mushrooms also generate in the Twilight Forest. Applies when the world is loaded again.",
+                "Las flores y setas misticas de Botania tambien se generan en el Bosque Crepuscular. Se aplica al volver a cargar el mundo.",
+                "Las flores y setas misticas de Botania tambien se generan en el Bosque Crepuscular. Se aplica al volver a cargar el mundo.",
+                "Las flores y setas misticas de Botania tambien se generan en el Bosque Crepuscular. Se aplica al volver a cargar el mundo.");
         text("utilitiesextras.configuration.deepNether",
                 "Deep Nether (Y -64)",
                 "Nether profundo (Y -64)",
@@ -1402,6 +1412,16 @@ public class ModLanguageProvider extends LanguageProvider {
                 "Habilita la casilla de inventario principal en la carga inalámbrica de Flux.",
                 "Habilita la casilla de inventario principal en la carga inalámbrica de Flux.",
                 "Habilita la casilla de inventario principal en la carga inalámbrica de Flux.");
+        text("utilitiesextras.jade.atm_teleport_pad_return",
+                "Returns to the Twilight Forest if you came from there",
+                "Vuelve al Twilight Forest si vienes de ahí",
+                "Vuelve al Twilight Forest si venís de ahí",
+                "Vuelve al Twilight Forest si vienes de ahí");
+        text("utilitiesextras.tooltip.atm_teleport_pad_twilight",
+                "Twilight Forest \u21C4 Mining Dimension",
+                "Twilight Forest \u21C4 Dimension Mining",
+                "Twilight Forest \u21C4 Dimension Mining",
+                "Twilight Forest \u21C4 Dimension Mining");
         text("utilitiesextras.configuration.tweaks.fluxDisableChunkLoading",
                 "Disable Flux chunk loading",
                 "Desactivar chunkloading de Flux",
@@ -1412,6 +1432,26 @@ public class ModLanguageProvider extends LanguageProvider {
                 "Los dispositivos de Flux no pueden cargar chunks.",
                 "Los dispositivos de Flux no pueden cargar chunks.",
                 "Los dispositivos de Flux no pueden cargar chunks.");
+        text("utilitiesextras.configuration.tweaks.atmTwilightTeleportPad",
+                "ATM Teleport Pad in Twilight Forest",
+                "Teleport Pad de ATM en Twilight Forest",
+                "Teleport Pad de ATM en Twilight Forest",
+                "Teleport Pad de ATM en Twilight Forest");
+        text("utilitiesextras.configuration.tweaks.atmTwilightTeleportPad.tooltip",
+                "The Allthemodium Teleport Pad takes you from the Twilight Forest to the Mining dimension, and back.",
+                "El Teleport Pad de Allthemodium lleva del Twilight Forest a la dimension Mining y de vuelta.",
+                "El Teleport Pad de Allthemodium lleva del Twilight Forest a la dimension Mining y de vuelta.",
+                "El Teleport Pad de Allthemodium lleva del Twilight Forest a la dimension Mining y de vuelta.");
+        text("utilitiesextras.configuration.tweaks.enderioGrainsAnyDimension",
+                "Grains of Infinity in any dimension",
+                "Grains of Infinity en cualquier dimension",
+                "Grains of Infinity en cualquier dimension",
+                "Grains of Infinity en cualquier dimension");
+        text("utilitiesextras.configuration.tweaks.enderioGrainsAnyDimension.tooltip",
+                "Ender IO fire crafting on bedrock or deepslate gives Grains of Infinity in every dimension, not only the Overworld.",
+                "El fire crafting de Ender IO sobre bedrock o deepslate da Grains of Infinity en cualquier dimension, no solo el Overworld.",
+                "El fire crafting de Ender IO sobre bedrock o deepslate da Grains of Infinity en cualquier dimension, no solo el Overworld.",
+                "El fire crafting de Ender IO sobre bedrock o deepslate da Grains of Infinity en cualquier dimension, no solo el Overworld.");
         text("utilitiesextras.configuration.tweaks.disableRecipeBook",
                 "Disable recipe book",
                 "Desactivar libro de recetas",
@@ -1502,6 +1542,26 @@ public class ModLanguageProvider extends LanguageProvider {
                 "No muestra la ventana de preparación al crear un mundo.",
                 "No muestra la ventana de preparación al crear un mundo.",
                 "No muestra la ventana de preparación al crear un mundo.");
+        text("utilitiesextras.configuration.tweaks.instantPortals",
+                "Instant portals",
+                "Portales instantáneos",
+                "Portales instantáneos",
+                "Portales instantáneos");
+        text("utilitiesextras.configuration.tweaks.instantPortals.tooltip",
+                "Portals teleport the moment you step in, with no waiting time.",
+                "Los portales teletransportan al instante, sin tiempo de espera.",
+                "Los portales teletransportan al instante, sin tiempo de espera.",
+                "Los portales teletransportan al instante, sin tiempo de espera.");
+        text("utilitiesextras.configuration.tweaks.noPortalAnimation",
+                "No portal animation",
+                "Sin animación de portal",
+                "Sin animación de portal",
+                "Sin animación de portal");
+        text("utilitiesextras.configuration.tweaks.noPortalAnimation.tooltip",
+                "Removes the swirl, screen distortion and sound while standing in a portal.",
+                "Quita el remolino, la distorsión de pantalla y el sonido dentro de un portal.",
+                "Quita el remolino, la distorsión de pantalla y el sonido dentro de un portal.",
+                "Quita el remolino, la distorsión de pantalla y el sonido dentro de un portal.");
         text("utilitiesextras.configuration.tweaks.seamlessDimensionChange",
                 "No loading screen between dimensions",
                 "Sin pantalla de carga entre dimensiones",
@@ -1518,10 +1578,10 @@ public class ModLanguageProvider extends LanguageProvider {
                 "Ver a través de los portales",
                 "Ver a través de los portales");
         text("utilitiesextras.configuration.tweaks.portalView.tooltip",
-                "Shows the blocks on the other side, without entities.",
-                "Muestra los bloques del otro lado, sin entidades.",
-                "Muestra los bloques del otro lado, sin entidades.",
-                "Muestra los bloques del otro lado, sin entidades.");
+                "Shows the blocks on the other side. Entities are optional.",
+                "Muestra los bloques del otro lado. Las entidades son opcionales.",
+                "Muestra los bloques del otro lado. Las entidades son opcionales.",
+                "Muestra los bloques del otro lado. Las entidades son opcionales.");
         text("utilitiesextras.configuration.tweaks.portalViewDistance",
                 "Portal view distance",
                 "Distancia de la vista de portales",
@@ -1592,6 +1652,46 @@ public class ModLanguageProvider extends LanguageProvider {
                 "Muestra el otro lado por encima del efecto de estrellas.",
                 "Muestra el otro lado por encima del efecto de estrellas.",
                 "Muestra el otro lado por encima del efecto de estrellas.");
+        text("utilitiesextras.configuration.tweaks.portalViewSoftEdge",
+                "Soft portal edges",
+                "Bordes suaves en la vista del portal",
+                "Bordes suaves en la vista del portal",
+                "Bordes suaves en la vista del portal");
+        text("utilitiesextras.configuration.tweaks.portalViewSoftEdge.tooltip",
+                "Blends the view into the portal frame with a faint glow instead of a hard cut.",
+                "Funde la vista con el marco del portal con un brillo tenue en vez de un corte seco.",
+                "Funde la vista con el marco del portal con un brillo tenue en vez de un corte seco.",
+                "Funde la vista con el marco del portal con un brillo tenue en vez de un corte seco.");
+        text("utilitiesextras.configuration.tweaks.portalViewEntities",
+                "Show entities through portals (experimental)",
+                "Mostrar entidades a travÃ©s de los portales (experimental)",
+                "Mostrar entidades a travÃ©s de los portales (experimental)",
+                "Mostrar entidades a travÃ©s de los portales (experimental)");
+        text("utilitiesextras.configuration.tweaks.portalViewEntities.tooltip",
+                "Draws mobs and items near the other side, refreshed about once a second. Needs fancy graphics and no shader pack.",
+                "Dibuja mobs y objetos cerca del otro lado, refrescados cada segundo aproximadamente. Necesita grÃ¡ficos normales y sin shaders.",
+                "Dibuja mobs y objetos cerca del otro lado, refrescados cada segundo aproximadamente. Necesita grÃ¡ficos normales y sin shaders.",
+                "Dibuja mobs y objetos cerca del otro lado, refrescados cada segundo aproximadamente. Necesita grÃ¡ficos normales y sin shaders.");
+        text("utilitiesextras.configuration.tweaks.portalViewBlockEntities",
+                "Show signs, chests and heads through portals (experimental)",
+                "Mostrar carteles, cofres y cabezas a travÃ©s de los portales (experimental)",
+                "Mostrar carteles, cofres y cabezas a travÃ©s de los portales (experimental)",
+                "Mostrar carteles, cofres y cabezas a travÃ©s de los portales (experimental)");
+        text("utilitiesextras.configuration.tweaks.portalViewBlockEntities.tooltip",
+                "Draws blocks that need a special renderer. Needs fancy graphics and no shader pack.",
+                "Dibuja los bloques que necesitan un renderizador propio. Necesita grÃ¡ficos normales y sin shaders.",
+                "Dibuja los bloques que necesitan un renderizador propio. Necesita grÃ¡ficos normales y sin shaders.",
+                "Dibuja los bloques que necesitan un renderizador propio. Necesita grÃ¡ficos normales y sin shaders.");
+        text("utilitiesextras.configuration.tweaks.portalInteractClient",
+                "Interact through portals (client)",
+                "Interactuar a traves de los portales (cliente)",
+                "Interactuar a traves de los portales (cliente)",
+                "Interactuar a traves de los portales (cliente)");
+        text("utilitiesextras.configuration.tweaks.portalInteractClient.tooltip",
+                "Break, place and use blocks you see through a portal. Needs the portal view enabled.",
+                "Rompe, coloca y usa los bloques que ves a traves de un portal. Necesita la vista de portales activada.",
+                "Rompe, coloca y usa los bloques que ves a traves de un portal. Necesita la vista de portales activada.",
+                "Rompe, coloca y usa los bloques que ves a traves de un portal. Necesita la vista de portales activada.");
         text("utilitiesextras.configuration.tweaks.portalViewEnd",
                 "Portal view for End portals",
                 "Vista de los portales del End",
@@ -1602,6 +1702,26 @@ public class ModLanguageProvider extends LanguageProvider {
                 "Envía el otro lado de los portales del End. Nunca crea la plataforma ni terreno sin explorar del End.",
                 "Envía el otro lado de los portales del End. Nunca crea la plataforma ni terreno sin explorar del End.",
                 "Envía el otro lado de los portales del End. Nunca crea la plataforma ni terreno sin explorar del End.");
+        text("utilitiesextras.configuration.tweaks.portalViewExtras",
+                "Allow entities in portal view",
+                "Permitir entidades en la vista de portales",
+                "Permitir entidades en la vista de portales",
+                "Permitir entidades en la vista de portales");
+        text("utilitiesextras.configuration.tweaks.portalViewExtras.tooltip",
+                "Sends nearby entities and signs/chests of the destination to players who ask for them.",
+                "EnvÃ­a las entidades cercanas y los carteles y cofres del destino a quien los pida.",
+                "EnvÃ­a las entidades cercanas y los carteles y cofres del destino a quien los pida.",
+                "EnvÃ­a las entidades cercanas y los carteles y cofres del destino a quien los pida.");
+        text("utilitiesextras.configuration.tweaks.portalViewLive",
+                "Live portal view",
+                "Vista de portales en vivo",
+                "Vista de portales en vivo",
+                "Vista de portales en vivo");
+        text("utilitiesextras.configuration.tweaks.portalViewLive.tooltip",
+                "Applies block changes on the other side to the portal view almost instantly, and lets you interact with it.",
+                "Aplica al instante los cambios de bloques del otro lado en la vista del portal y permite interactuar con ella.",
+                "Aplica al instante los cambios de bloques del otro lado en la vista del portal y permite interactuar con ella.",
+                "Aplica al instante los cambios de bloques del otro lado en la vista del portal y permite interactuar con ella.");
         text("utilitiesextras.configuration.tweaks.portals",
                 "Portals",
                 "Portales",
@@ -1612,6 +1732,26 @@ public class ModLanguageProvider extends LanguageProvider {
                 "Precarga y vista de portales.",
                 "Precarga y vista de portales.",
                 "Precarga y vista de portales.");
+        text("utilitiesextras.configuration.tweaks.portalInteract",
+                "Interact through portals",
+                "Interactuar a traves de portales",
+                "Interactuar a traves de portales",
+                "Interactuar a traves de portales");
+        text("utilitiesextras.configuration.tweaks.portalInteract.tooltip",
+                "Lets players break, place and use blocks seen through a portal without crossing it. Checked on the server.",
+                "Permite romper, colocar y usar los bloques que se ven por un portal sin cruzarlo. Se comprueba en el servidor.",
+                "Permite romper, colocar y usar los bloques que se ven por un portal sin cruzarlo. Se comprueba en el servidor.",
+                "Permite romper, colocar y usar los bloques que se ven por un portal sin cruzarlo. Se comprueba en el servidor.");
+        text("utilitiesextras.configuration.tweaks.portalInteractDropsToPlayer",
+                "Portal drops go to the player",
+                "Los drops de portal van al jugador",
+                "Los drops de portal van al jugador",
+                "Los drops de portal van al jugador");
+        text("utilitiesextras.configuration.tweaks.portalInteractDropsToPlayer.tooltip",
+                "Blocks broken through a portal put their drops straight into the player's inventory instead of the other side.",
+                "Los bloques rotos a traves de un portal meten sus drops directo en el inventario del jugador en vez de dejarlos al otro lado.",
+                "Los bloques rotos a traves de un portal meten sus drops directo en el inventario del jugador en vez de dejarlos al otro lado.",
+                "Los bloques rotos a traves de un portal meten sus drops directo en el inventario del jugador en vez de dejarlos al otro lado.");
         text("utilitiesextras.configuration.tweaks.portalPreload",
                 "Preload portal destination",
                 "Precargar el destino del portal",
@@ -1835,6 +1975,46 @@ public class ModLanguageProvider extends LanguageProvider {
                 "Arreglo de lagos de meteoritos de AE2",
                 "Arreglo de lagos de meteoritos de AE2",
                 "Arreglo de lagos de meteoritos de AE2");
+        text("utilitiesextras.configuration.lootr",
+                "Lootr support",
+                "Soporte de Lootr",
+                "Soporte de Lootr",
+                "Soporte de Lootr");
+        text("utilitiesextras.configuration.lootrSupport",
+                "Lootr support",
+                "Soporte de Lootr",
+                "Soporte de Lootr",
+                "Soporte de Lootr");
+        text("utilitiesextras.configuration.lootrSpectriteDungeon",
+                "Re:Spectrite dungeon loot",
+                "Botín de la mazmorra de Re:Spectrite",
+                "Botín de la mazmorra de Re:Spectrite",
+                "Botín de la mazmorra de Re:Spectrite");
+        text("utilitiesextras.configuration.lootrSpectriteChests",
+                "Lootr for Spectrite chests",
+                "Lootr en los cofres de Spectrite",
+                "Lootr en los cofres de Spectrite",
+                "Lootr en los cofres de Spectrite");
+        text("utilitiesextras.configuration.lootrOtherMods",
+                "Lootr for other mods' structures",
+                "Lootr en estructuras de otros mods",
+                "Lootr en estructuras de otros mods",
+                "Lootr en estructuras de otros mods");
+        text("utilitiesextras.configuration.lootrExtraMods",
+                "Extra Lootr mods",
+                "Mods extra para Lootr",
+                "Mods extra para Lootr",
+                "Mods extra para Lootr");
+        text("utilitiesextras.configuration.lootrExtraBlocks",
+                "Extra Lootr blocks",
+                "Bloques extra para Lootr",
+                "Bloques extra para Lootr",
+                "Bloques extra para Lootr");
+        text("utilitiesextras.configuration.lootrExceptions",
+                "Lootr exceptions",
+                "Excepciones de Lootr",
+                "Excepciones de Lootr",
+                "Excepciones de Lootr");
         text("utilitiesextras.configuration.client.potionCenterWithJei",
                 "Centre in inventory with JEI",
                 "Centrar en el inventario con JEI",

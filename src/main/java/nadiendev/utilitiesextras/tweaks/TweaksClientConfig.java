@@ -20,6 +20,7 @@ public final class TweaksClientConfig {
     public static final ModConfigSpec.BooleanValue CLEAR_LAVA_VISION = bool("clearLavaVision", true);
 
     public static final ModConfigSpec.BooleanValue SEAMLESS_DIMENSION_CHANGE = bool("seamlessDimensionChange", true);
+    public static final ModConfigSpec.BooleanValue NO_PORTAL_ANIMATION = bool("noPortalAnimation", true);
     public static final ModConfigSpec.BooleanValue PORTAL_VIEW = bool("portalView", true);
     public static final ModConfigSpec.IntValue PORTAL_VIEW_DISTANCE = integer("portalViewDistance", 24, 4, 48);
     public static final ModConfigSpec.IntValue PORTAL_VIEW_RESOLUTION = integer("portalViewResolution", 50, 25, 100);
@@ -27,6 +28,12 @@ public final class TweaksClientConfig {
     public static final ModConfigSpec.IntValue PORTAL_VIEW_OPACITY = integer("portalViewOpacity", 85, 20, 100);
     public static final ModConfigSpec.BooleanValue PORTAL_VIEW_OTHER_MODS = bool("portalViewOtherMods", true);
     public static final ModConfigSpec.BooleanValue PORTAL_VIEW_END_PORTALS = bool("portalViewEndPortals", true);
+    public static final ModConfigSpec.BooleanValue PORTAL_VIEW_SOFT_EDGE = bool("portalViewSoftEdge", true);
+    public static final ModConfigSpec.BooleanValue PORTAL_VIEW_ENTITIES = bool("portalViewEntities", false);
+    public static final ModConfigSpec.BooleanValue PORTAL_VIEW_BLOCK_ENTITIES = bool("portalViewBlockEntities", false);
+    public static final ModConfigSpec.BooleanValue PORTAL_VIEW_LIVE = bool("portalViewLive", true);
+
+    public static final ModConfigSpec.BooleanValue PORTAL_INTERACT = bool("portalInteractClient", true);
 
     public static final ModConfigSpec SPEC = BUILDER.build();
 

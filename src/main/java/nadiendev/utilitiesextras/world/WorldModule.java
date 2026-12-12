@@ -2,6 +2,8 @@ package nadiendev.utilitiesextras.world;
 
 import nadiendev.utilitiesextras.registry.WorldBlockEntities;
 import nadiendev.utilitiesextras.registry.WorldBlocks;
+import nadiendev.utilitiesextras.world.compat.LootrSupport;
+import nadiendev.utilitiesextras.world.compat.LootrSupportConfig;
 import nadiendev.utilitiesextras.world.ore.TwilightOres;
 import nadiendev.utilitiesextras.world.portal.EndFramePortalActivation;
 import nadiendev.utilitiesextras.world.structure.StructureRules;
@@ -24,7 +26,10 @@ public final class WorldModule {
         container.registerConfig(ModConfig.Type.COMMON, WorldCommonConfig.SPEC, "utilitiesextras/world-common.toml");
         container.registerConfig(ModConfig.Type.SERVER, UEStructureConfig.SPEC, "utilitiesextras/structures-server.toml");
         container.registerConfig(ModConfig.Type.SERVER, TwilightOreConfig.SPEC, "utilitiesextras/twilight-ores-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, LootrSupportConfig.SPEC, "utilitiesextras/lootr-server.toml");
+        LootrSupport.init();
         NeoForge.EVENT_BUS.addListener((ServerStoppedEvent event) -> TwilightOres.invalidate());
+        WorldCondition.register(modBus);
         WorldBlocks.register(modBus);
         WorldBlockEntities.register(modBus);
         modBus.addListener(WorldModule::onConfigReload);

@@ -93,6 +93,10 @@ public final class TweaksConfig {
     public static final ModConfigSpec.BooleanValue PORTAL_VIEW_SERVER = bool("portalViewServer", true);
     public static final ModConfigSpec.BooleanValue PORTAL_VIEW_MODDED = bool("portalViewModded", true);
     public static final ModConfigSpec.BooleanValue PORTAL_VIEW_END = bool("portalViewEnd", true);
+    public static final ModConfigSpec.BooleanValue PORTAL_VIEW_EXTRAS = bool("portalViewExtras", true);
+    public static final ModConfigSpec.BooleanValue PORTAL_INTERACT = bool("portalInteract", true);
+    public static final ModConfigSpec.BooleanValue PORTAL_INTERACT_DROPS_TO_PLAYER = bool("portalInteractDropsToPlayer", false);
+    public static final ModConfigSpec.BooleanValue PORTAL_VIEW_LIVE = bool("portalViewLive", true);
 
     static {
         BUILDER.pop();
@@ -106,6 +110,9 @@ public final class TweaksConfig {
     public static final ModConfigSpec.BooleanValue FLUX_DEFAULT_WIRELESS = bool("fluxDefaultWireless", true);
     public static final ModConfigSpec.BooleanValue FLUX_CHARGE_INVENTORY = bool("fluxChargeInventory", true);
     public static final ModConfigSpec.BooleanValue FLUX_DISABLE_CHUNK_LOADING = bool("fluxDisableChunkLoading", true);
+    public static final ModConfigSpec.BooleanValue ATM_TWILIGHT_TELEPORT_PAD = bool("atmTwilightTeleportPad", true);
+    public static final ModConfigSpec.BooleanValue ENDERIO_GRAINS_ANY_DIMENSION = bool("enderioGrainsAnyDimension", true);
+    public static final ModConfigSpec.BooleanValue INSTANT_PORTALS = bool("instantPortals", true);
 
     static {
         BUILDER.pop();

@@ -103,6 +103,12 @@ repositories {
     }
 
     maven {
+        name = 'GeckoLib'
+        url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/'
+        content { includeGroup 'software.bernie.geckolib' }
+    }
+
+    maven {
         name = 'CurseMaven'
         url = 'https://cursemaven.com'
         content { includeGroup 'curse.maven' }
@@ -203,6 +209,24 @@ dependencies {
     // jade (marca de las lanzas de Avaritia)
     compileOnly "curse.maven:jade-${jade_id}:${jade_file_id}"
     runtimeOnly "curse.maven:jade-${jade_id}:${jade_file_id}"
+
+    // lootr (solo para probar el soporte de cofres en runClient)
+    runtimeOnly "curse.maven:lootr-${lootr_id}:${lootr_file_id}"
+
+    // allthemodium (solo para probar el teleport pad en runClient)
+    runtimeOnly "curse.maven:allthemodium-${allthemodium_id}:${allthemodium_file_id}"
+
+    // geckolib (lo pide allthemodium)
+    runtimeOnly "software.bernie.geckolib:geckolib-neoforge-${minecraft_version}:${geckolib_version}"
+
+    // botania revived (solo para probar sus flores en runClient)
+    runtimeOnly "curse.maven:botania-revived-${botania_id}:${botania_file_id}"
+
+    // patchouli (lo pide botania)
+    runtimeOnly "curse.maven:patchouli-${patchouli_id}:${patchouli_file_id}"
+
+    // re:spectrite (solo para probar su dungeon con Lootr en runClient)
+    runtimeOnly "curse.maven:re-spectrite-${respectrite_id}:${respectrite_file_id}"
 }
 
 // Sodium trae un jar envoltorio que no carga desde el classpath: se copia a mods como en una instancia normal

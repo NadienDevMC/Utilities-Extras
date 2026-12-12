@@ -11,6 +11,7 @@ public final class WorldCommonConfig {
     public static final ModConfigSpec.BooleanValue DEEP_TWILIGHT_FOREST;
     public static final ModConfigSpec.BooleanValue TWILIGHT_DEEPSLATE;
     public static final ModConfigSpec.IntValue TWILIGHT_DEEPSLATE_TOP;
+    public static final ModConfigSpec.BooleanValue TWILIGHT_BOTANIA_FLORA;
 
     public static final ModConfigSpec SPEC;
 
@@ -24,6 +25,11 @@ public final class WorldCommonConfig {
                 .define("twilightDeepslate", true);
         TWILIGHT_DEEPSLATE_TOP = BUILDER.comment("Y where deepslate starts; it blends in over the 8 blocks below. The Twilight surface is around Y 0.")
                 .defineInRange("twilightDeepslateTop", -24, -48, 8);
+        BUILDER.pop();
+
+        BUILDER.push("botania");
+        TWILIGHT_BOTANIA_FLORA = BUILDER.comment("Botania mystical flowers and mushrooms also generate in the Twilight Forest. Needs Botania and Twilight Forest. Applies when the world is loaded again.")
+                .define("twilightBotaniaFlora", true);
         BUILDER.pop();
         SPEC = BUILDER.build();
     }

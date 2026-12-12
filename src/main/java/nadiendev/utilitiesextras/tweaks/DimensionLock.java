@@ -60,6 +60,15 @@ public final class DimensionLock {
         }
     }
 
+    /** Si el jugador podria entrar a esa dimension (para actuar a traves de un portal sin cruzarlo). */
+    public static boolean canReach(ServerPlayer player, ResourceLocation dimension) {
+        if (!TweaksConfig.DIMENSION_LOCK.get()) {
+            return true;
+        }
+        Rule rule = ruleFor(dimension);
+        return rule == null || canEnter(player, rule);
+    }
+
     private static boolean bypasses(ServerPlayer player) {
         return player.isSpectator() || player.isCreative() && TweaksConfig.DIMENSION_LOCK_CREATIVE_BYPASS.get();
     }

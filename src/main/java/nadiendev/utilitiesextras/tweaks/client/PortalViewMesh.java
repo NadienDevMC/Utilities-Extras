@@ -8,6 +8,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexBuffer;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.VertexFormat;
+import com.mojang.blaze3d.vertex.VertexSorting;
 import nadiendev.utilitiesextras.tweaks.portal.PortalViewData;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
@@ -104,6 +105,16 @@ final class PortalViewMesh {
             builders.forEach((type, builder) -> {
                 MeshData built = builder.build();
                 if (built != null) {
+                    if (type == RenderType.translucent()) {
+                        // Los translúcidos se ordenan desde donde se mira: el punto de llegada, a la altura de los ojos
+                        try {
+                            built.sortQuads(memory.get(type), VertexSorting.byDistance(
+                                    (float) (data.anchor().x - origin.getX()), (float) (data.anchor().y - origin.getY()) + 1.6F,
+                                    (float) (data.anchor().z - origin.getZ())));
+                        } catch (RuntimeException exception) {
+                            // Sin ordenar se ve peor, pero se ve
+                        }
+                    }
                     VertexBuffer buffer = new VertexBuffer(VertexBuffer.Usage.STATIC);
                     buffer.bind();
                     buffer.upload(built);

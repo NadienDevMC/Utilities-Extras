@@ -15,7 +15,7 @@ public final class MapClientConfig {
     static {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
         CAVE_MODE = builder.comment("Cave layers on the FTB Chunks minimap and large map: OFF, AUTO (only underground) or ALWAYS.")
-                .defineEnum("caveMode", CaveMode.AUTO);
+                .defineEnum("caveMode", CaveMode.OFF);
         LAYER_HEIGHT = builder.comment("Height in blocks of each cave layer.")
                 .defineInRange("layerHeight", 8, 4, 32);
         SCAN_RADIUS = builder.comment("Radius in chunks around the player that the cave map reads.")
