@@ -8,7 +8,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.ModContainer;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.ContainerScreenEvent;
@@ -17,21 +16,18 @@ import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
-import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.neoforged.neoforge.common.NeoForge;
 
 /** Enganches de eventos del módulo. Solo se carga en el cliente. */
 final class ClientHuds {
 
-    private static ModContainer container;
-    private static boolean openConfigPending;
+    private static boolean openEditorPending;
 
     private ClientHuds() {
     }
 
-    static void register(IEventBus modBus, ModContainer modContainer) {
-        container = modContainer;
+    static void register(IEventBus modBus) {
         modBus.addListener(ClientHuds::registerLayers);
 
         IEventBus bus = NeoForge.EVENT_BUS;
@@ -53,9 +49,9 @@ final class ClientHuds {
     private static void onTick(ClientTickEvent.Post event) {
         Minecraft mc = Minecraft.getInstance();
         // Se abre un tick después: el chat cierra su pantalla tras ejecutar el comando.
-        if (openConfigPending && mc.screen == null) {
-            openConfigPending = false;
-            mc.setScreen(new ConfigurationScreen(container, null));
+        if (openEditorPending && mc.screen == null) {
+            openEditorPending = false;
+            mc.setScreen(new HudEditScreen(null, false));
         }
         if (mc.level == null || mc.player == null || mc.isPaused()) {
             return;
@@ -66,7 +62,7 @@ final class ClientHuds {
     }
 
     private static void onLogout(ClientPlayerNetworkEvent.LoggingOut event) {
-        openConfigPending = false;
+        openEditorPending = false;
         PotionHud.clear();
         DamageNumbers.clear();
         TargetPanel.clear();
@@ -76,13 +72,19 @@ final class ClientHuds {
         CommandDispatcher<CommandSourceStack> dispatcher = event.getDispatcher();
         dispatcher.register(armorStatusCommand());
         ModCommands.register(dispatcher, ClientHuds::armorStatusCommand);
+        ModCommands.register(dispatcher, () -> Commands.literal("hud")
+                .requires(source -> source.hasPermission(2))
+                .executes(context -> {
+                    openEditorPending = true;
+                    return 1;
+                }));
     }
 
     private static LiteralArgumentBuilder<CommandSourceStack> armorStatusCommand() {
         return Commands.literal("armorstatus")
                 .requires(source -> source.hasPermission(2))
                 .then(Commands.literal("config").executes(context -> {
-                    openConfigPending = true;
+                    openEditorPending = true;
                     return 1;
                 }));
     }

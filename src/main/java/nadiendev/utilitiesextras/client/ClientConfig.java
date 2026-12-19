@@ -37,7 +37,6 @@ public final class ClientConfig {
     public static final ModConfigSpec.BooleanValue POTION_ENABLED;
     public static final ModConfigSpec.BooleanValue POTION_IN_INVENTORY;
     public static final ModConfigSpec.BooleanValue POTION_CENTER_WITH_JEI;
-    public static final ModConfigSpec.BooleanValue POTION_MOVABLE;
     public static final ModConfigSpec.IntValue POTION_INVENTORY_OFFSET_X;
     public static final ModConfigSpec.IntValue POTION_INVENTORY_OFFSET_Y;
     public static final ModConfigSpec.IntValue POTION_OFFSET_X;
@@ -48,7 +47,6 @@ public final class ClientConfig {
 
     // Armor Status HUD
     public static final ModConfigSpec.BooleanValue ARMOR_ENABLED;
-    public static final ModConfigSpec.BooleanValue ARMOR_MOVABLE;
     public static final ModConfigSpec.EnumValue<HudAnchor> ARMOR_ANCHOR;
     public static final ModConfigSpec.EnumValue<Orientation> ARMOR_ORIENTATION;
     public static final ModConfigSpec.IntValue ARMOR_OFFSET_X;
@@ -97,7 +95,6 @@ public final class ClientConfig {
         POTION_ENABLED = bool(b, "potionEnabled", true);
         POTION_IN_INVENTORY = bool(b, "potionInInventory", true);
         POTION_CENTER_WITH_JEI = bool(b, "potionCenterWithJei", true);
-        POTION_MOVABLE = bool(b, "potionMovable", false);
         POTION_INVENTORY_OFFSET_X = integer(b, "potionInventoryOffsetX", 0, -4000, 4000);
         POTION_INVENTORY_OFFSET_Y = integer(b, "potionInventoryOffsetY", 2, -4000, 4000);
         POTION_OFFSET_X = integer(b, "potionOffsetX", 2, -4000, 4000);
@@ -109,7 +106,6 @@ public final class ClientConfig {
 
         section(b, "armorHud");
         ARMOR_ENABLED = bool(b, "armorEnabled", true);
-        ARMOR_MOVABLE = bool(b, "armorMovable", false);
         ARMOR_ANCHOR = enumeration(b, "armorAnchor", HudAnchor.BOTTOM_LEFT);
         ARMOR_ORIENTATION = enumeration(b, "armorOrientation", Orientation.VERTICAL);
         ARMOR_OFFSET_X = integer(b, "armorOffsetX", 2, -4000, 4000);

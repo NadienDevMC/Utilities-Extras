@@ -13,7 +13,7 @@ public final class ClientModule {
     public static void init(IEventBus modBus, ModContainer container) {
         container.registerConfig(ModConfig.Type.CLIENT, ClientConfig.SPEC, "utilitiesextras/client-client.toml");
         if (FMLEnvironment.dist.isClient()) {
-            ClientHuds.register(modBus, container);
+            ClientHuds.register(modBus);
         }
     }
 }

@@ -24,6 +24,15 @@ public enum HudAnchor implements TranslatableEnum {
         this.row = row;
     }
 
+    static HudAnchor of(int column, int row) {
+        for (HudAnchor anchor : values()) {
+            if (anchor.column == column && anchor.row == row) {
+                return anchor;
+            }
+        }
+        return TOP_LEFT;
+    }
+
     public boolean isRight() {
         return column == 2;
     }

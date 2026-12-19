@@ -16,6 +16,7 @@ import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.GameRenderer;
+import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.EntityTypeTags;
@@ -116,10 +117,20 @@ public final class TargetPanel {
 
     static void renderLayer(GuiGraphics graphics, DeltaTracker delta) {
         Minecraft mc = Minecraft.getInstance();
-        if (target == null || !ClientConfig.PANEL_ENABLED.get() || mc.options.hideGui || mc.getDebugOverlay().showDebugScreen()) {
+        if (target == null || !ClientConfig.PANEL_ENABLED.get() || mc.options.hideGui || mc.getDebugOverlay().showDebugScreen()
+                || mc.screen instanceof HudEditScreen) {
             return;
         }
-        Font font = mc.font;
+        draw(graphics, target);
+    }
+
+    /** Para el editor de HUD: sin objetivo muestra al propio jugador. Devuelve la zona ocupada. */
+    static Rect2i drawPreview(GuiGraphics graphics) {
+        return draw(graphics, target != null ? target : Minecraft.getInstance().player);
+    }
+
+    private static Rect2i draw(GuiGraphics graphics, LivingEntity target) {
+        Font font = Minecraft.getInstance().font;
         float scale = ClientConfig.PANEL_SCALE.get().floatValue();
         HudAnchor anchor = ClientConfig.PANEL_ANCHOR.get();
         int x = anchor.x(graphics.guiWidth(), Math.round(WIDTH * scale), ClientConfig.PANEL_OFFSET_X.get());
@@ -173,6 +184,7 @@ public final class TargetPanel {
                 MEDAL * 2, MEDAL * 2, MEDAL * 2 * Kind.values().length, MEDAL * 2);
         RenderSystem.disableBlend();
         pose.popPose();
+        return new Rect2i(x, y, Math.round(WIDTH * scale), Math.round(HEIGHT * scale));
     }
 
     private static void blit(GuiGraphics graphics, ResourceLocation texture, int x, int y, int width, int height) {

@@ -3,6 +3,7 @@
   "package": "nadiendev.utilitiesextras.mixin.tweaks",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "AdAstraLaunchMixin",
     "AeConfigMixin",
     "AtmTeleportPadMixin",
     "EnderIoGrainsAnyDimensionMixin",
@@ -17,6 +18,9 @@
     "ServerLevelPortalViewMixin",
     "PlayerKeepInventoryMixin",
     "ServerPlayerKeepInventoryMixin",
+    "SolarActivatorMixin",
+    "LargeSolarActivatorMixin",
+    "MekmmSolarCheckMixin",
     "WanderingTraderSpawnerMixin"
   ],
   "client": [

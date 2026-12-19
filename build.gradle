@@ -109,6 +109,22 @@ repositories {
     }
 
     maven {
+        name = 'ModMaven' // Mekanism, Mekanism Generators
+        url = 'https://modmaven.dev'
+        content { includeGroup 'mekanism' }
+    }
+
+    maven {
+        name = 'TeamResourceful' // Resourceful Lib, Resourceful Config, Common Storage Lib
+        url = 'https://maven.teamresourceful.com/repository/maven-public/'
+        content {
+            includeGroup 'com.teamresourceful.resourcefullib'
+            includeGroup 'com.teamresourceful.resourcefulconfig'
+            includeGroup 'earth.terrarium.common_storage_lib'
+        }
+    }
+
+    maven {
         name = 'CurseMaven'
         url = 'https://cursemaven.com'
         content { includeGroup 'curse.maven' }
@@ -227,6 +243,33 @@ dependencies {
 
     // re:spectrite (solo para probar su dungeon con Lootr en runClient)
     runtimeOnly "curse.maven:re-spectrite-${respectrite_id}:${respectrite_file_id}"
+
+    // mekanism (solo para probar el activador solar en runClient)
+    runtimeOnly "mekanism:Mekanism:${mekanism_version}"
+
+    // mekanism generators (solo para probar en runClient)
+    runtimeOnly "mekanism:Mekanism:${mekanism_version}:generators"
+
+    // mekanism more machine (solo para probar el activador solar grande en runClient)
+    runtimeOnly "curse.maven:mekanism-more-machine-${mekmm_id}:${mekmm_file_id}"
+
+    // ad astra (solo para probar el despegue desde otras dimensiones en runClient)
+    runtimeOnly "curse.maven:ad-astra-${adastra_id}:${adastra_file_id}"
+
+    // resourceful lib (lo pide ad astra)
+    runtimeOnly("com.teamresourceful.resourcefullib:resourcefullib-neoforge-1.21:${resourcefullib_version}") { transitive = false }
+
+    // resourceful config (lo pide ad astra)
+    runtimeOnly("com.teamresourceful.resourcefulconfig:resourcefulconfig-neoforge-1.21:${resourcefulconfig_version}") { transitive = false }
+
+    // common storage lib (lo pide ad astra)
+    runtimeOnly("earth.terrarium.common_storage_lib:common-storage-lib-neoforge-${minecraft_version}:${common_storage_lib_version}") { transitive = false }
+
+    // ad astra: planets (addon, solo para probar en runClient)
+    runtimeOnly "curse.maven:adastraplanets-${adastraplanets_id}:${adastraplanets_file_id}"
+
+    // ad astra: giselle addon (solo para probar en runClient)
+    runtimeOnly "curse.maven:ad-astra-giselle-addon-${giselle_addon_id}:${giselle_addon_file_id}"
 }
 
 // Sodium trae un jar envoltorio que no carga desde el classpath: se copia a mods como en una instancia normal

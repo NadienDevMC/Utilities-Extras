@@ -2,12 +2,15 @@ package nadiendev.utilitiesextras.content.client;
 
 import com.mojang.blaze3d.platform.NativeImage;
 import nadiendev.utilitiesextras.UtilitiesExtras;
+import nadiendev.utilitiesextras.client.HudAnchor;
+import nadiendev.utilitiesextras.client.HudEditScreen;
 import nadiendev.utilitiesextras.content.ContentConfig;
 import nadiendev.utilitiesextras.mixin.content.LevelRendererJukeboxAccessor;
 import nadiendev.utilitiesextras.registry.ContentSounds;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.client.resources.sounds.EntityBoundSoundInstance;
 import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.client.sounds.SoundManager;
@@ -109,17 +112,35 @@ public final class CatSpin {
 
     static void renderOverlay(GuiGraphics graphics, DeltaTracker delta) {
         Minecraft minecraft = Minecraft.getInstance();
-        if (minecraft.level == null || minecraft.options.hideGui || !ContentConfig.CAT_SPIN.get()
+        if (minecraft.level == null || minecraft.options.hideGui || minecraft.screen instanceof HudEditScreen
+                || !ContentConfig.CAT_SPIN.get()
                 || !ContentConfig.CAT_SPIN_OVERLAY.get() || !(spinning(minecraft.level.getGameTime())
                 || minecraft.player != null && catDancingNear(minecraft))) {
             return;
         }
+        draw(graphics, false);
+    }
+
+    /**
+     * Dibuja la imagen en su sitio y devuelve la zona. Con {@code preview}, si no hay hoja de fotogramas
+     * se marca el hueco con un texto para poder colocarlo en el editor de HUD.
+     */
+    public static Rect2i draw(GuiGraphics graphics, boolean preview) {
+        Minecraft minecraft = Minecraft.getInstance();
+        HudAnchor anchor = ContentConfig.CAT_SPIN_ANCHOR.get();
+        int x = anchor.x(graphics.guiWidth(), OVERLAY_SIZE, ContentConfig.CAT_SPIN_OFFSET_X.get());
+        int y = anchor.y(graphics.guiHeight(), OVERLAY_SIZE, ContentConfig.CAT_SPIN_OFFSET_Y.get());
         int frames = frames(minecraft);
         if (frames > 0) {
             int frame = (int) (minecraft.level.getGameTime() % frames);
-            graphics.blit(SHEET, graphics.guiWidth() - OVERLAY_SIZE - 4, graphics.guiHeight() - OVERLAY_SIZE - 4,
-                    0.0F, frame * OVERLAY_SIZE, OVERLAY_SIZE, OVERLAY_SIZE, OVERLAY_SIZE, frames * OVERLAY_SIZE);
+            graphics.blit(SHEET, x, y, 0.0F, frame * OVERLAY_SIZE, OVERLAY_SIZE, OVERLAY_SIZE, OVERLAY_SIZE,
+                    frames * OVERLAY_SIZE);
+        } else if (preview) {
+            graphics.fill(x, y, x + OVERLAY_SIZE, y + OVERLAY_SIZE, 0xA0151515);
+            graphics.drawCenteredString(minecraft.font, "uiia", x + OVERLAY_SIZE / 2, y + OVERLAY_SIZE / 2 - 4,
+                    0xFFFFFFFF);
         }
+        return new Rect2i(x, y, OVERLAY_SIZE, OVERLAY_SIZE);
     }
 
     private static boolean catDancingNear(Minecraft minecraft) {

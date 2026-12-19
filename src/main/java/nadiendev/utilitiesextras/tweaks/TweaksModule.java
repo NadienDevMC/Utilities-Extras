@@ -23,6 +23,7 @@ public final class TweaksModule {
 
     public static void init(IEventBus modBus, ModContainer container) {
         container.registerConfig(ModConfig.Type.SERVER, TweaksConfig.SPEC, "utilitiesextras/tweaks-server.toml");
+        container.registerConfig(ModConfig.Type.COMMON, TweaksCommonConfig.SPEC, "utilitiesextras/tweaks-common.toml");
         modBus.addListener(TweaksReload::onConfigReload);
 
         modBus.addListener(PortalNetwork::register);

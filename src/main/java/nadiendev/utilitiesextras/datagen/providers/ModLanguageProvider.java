@@ -992,6 +992,16 @@ public class ModLanguageProvider extends LanguageProvider {
                 "Ajustes (servidor)",
                 "Ajustes (servidor)",
                 "Ajustes (servidor)");
+        text("utilitiesextras.configuration.section.utilitiesextras.tweaks.common.toml",
+                "Tweaks (common)",
+                "Ajustes (cliente y servidor)",
+                "Ajustes (cliente y servidor)",
+                "Ajustes (cliente y servidor)");
+        text("utilitiesextras.configuration.section.utilitiesextras.tweaks.common.toml.title",
+                "Tweaks (common)",
+                "Ajustes (cliente y servidor)",
+                "Ajustes (cliente y servidor)",
+                "Ajustes (cliente y servidor)");
         text("utilitiesextras.configuration.section.utilitiesextras.tweaks.client.toml",
                 "Tweaks (client)",
                 "Ajustes (cliente)",
@@ -1452,6 +1462,46 @@ public class ModLanguageProvider extends LanguageProvider {
                 "El fire crafting de Ender IO sobre bedrock o deepslate da Grains of Infinity en cualquier dimension, no solo el Overworld.",
                 "El fire crafting de Ender IO sobre bedrock o deepslate da Grains of Infinity en cualquier dimension, no solo el Overworld.",
                 "El fire crafting de Ender IO sobre bedrock o deepslate da Grains of Infinity en cualquier dimension, no solo el Overworld.");
+        text("utilitiesextras.configuration.tweaks.adAstraLaunchFromTwilight",
+                "Ad Astra: launch from Twilight Forest",
+                "Ad Astra: despegar desde Twilight Forest",
+                "Ad Astra: despegar desde Twilight Forest",
+                "Ad Astra: despegar desde Twilight Forest");
+        text("utilitiesextras.configuration.tweaks.adAstraLaunchFromTwilight.tooltip",
+                "Rockets of Ad Astra and its addons can take off from the Twilight Forest to travel to the planets.",
+                "Los cohetes de Ad Astra y sus addons pueden despegar desde Twilight Forest para viajar a los planetas.",
+                "Los cohetes de Ad Astra y sus addons pueden despegar desde Twilight Forest para viajar a los planetas.",
+                "Los cohetes de Ad Astra y sus addons pueden despegar desde Twilight Forest para viajar a los planetas.");
+        text("utilitiesextras.configuration.tweaks.adAstraLaunchFromAllthemodium",
+                "Ad Astra: launch from Allthemodium dimensions",
+                "Ad Astra: despegar desde las dimensiones de Allthemodium",
+                "Ad Astra: despegar desde las dimensiones de Allthemodium",
+                "Ad Astra: despegar desde las dimensiones de Allthemodium");
+        text("utilitiesextras.configuration.tweaks.adAstraLaunchFromAllthemodium.tooltip",
+                "Rockets of Ad Astra and its addons can take off from the Mining, The Other and The Beyond dimensions.",
+                "Los cohetes de Ad Astra y sus addons pueden despegar desde las dimensiones Mining, The Other y The Beyond.",
+                "Los cohetes de Ad Astra y sus addons pueden despegar desde las dimensiones Mining, The Other y The Beyond.",
+                "Los cohetes de Ad Astra y sus addons pueden despegar desde las dimensiones Mining, The Other y The Beyond.");
+        text("utilitiesextras.configuration.tweaks.solarActivatorWhitelist",
+                "Solar Neutron Activator: whitelist",
+                "Activador solar de neutrones: lista blanca",
+                "Activador solar de neutrones: lista blanca",
+                "Activador solar de neutrones: lista blanca");
+        text("utilitiesextras.configuration.tweaks.solarActivatorWhitelist.tooltip",
+                "Dimensions where the Mekanism Solar Neutron Activator always works at full sun, even without daylight.",
+                "Dimensiones donde el Activador Solar de Neutrones de Mekanism funciona siempre a pleno sol, aunque no haya luz de dia.",
+                "Dimensiones donde el Activador Solar de Neutrones de Mekanism funciona siempre a pleno sol, aunque no haya luz de dia.",
+                "Dimensiones donde el Activador Solar de Neutrones de Mekanism funciona siempre a pleno sol, aunque no haya luz de dia.");
+        text("utilitiesextras.configuration.tweaks.solarActivatorBlacklist",
+                "Solar Neutron Activator: blacklist",
+                "Activador solar de neutrones: lista negra",
+                "Activador solar de neutrones: lista negra",
+                "Activador solar de neutrones: lista negra");
+        text("utilitiesextras.configuration.tweaks.solarActivatorBlacklist.tooltip",
+                "Dimensions where the Solar Neutron Activator never works. It has priority over the whitelist.",
+                "Dimensiones donde el Activador Solar de Neutrones nunca funciona. Tiene prioridad sobre la lista blanca.",
+                "Dimensiones donde el Activador Solar de Neutrones nunca funciona. Tiene prioridad sobre la lista blanca.",
+                "Dimensiones donde el Activador Solar de Neutrones nunca funciona. Tiene prioridad sobre la lista blanca.");
         text("utilitiesextras.configuration.tweaks.disableRecipeBook",
                 "Disable recipe book",
                 "Desactivar libro de recetas",
@@ -1896,30 +1946,55 @@ public class ModLanguageProvider extends LanguageProvider {
                 "Utilities Extras",
                 "Utilities Extras");
         text("key.utilitiesextras.move_potion_hud",
-                "Move HUDs",
-                "Mover los HUD",
-                "Mover los HUD",
-                "Mover los HUD");
-        text("utilitiesextras.potionMove.title",
-                "Move HUDs",
-                "Mover los HUD",
-                "Mover los HUD",
-                "Mover los HUD");
-        text("utilitiesextras.potionMove.help",
-                "Drag with the mouse, Esc to save",
-                "Arrastra con el ratón, Esc para guardar",
-                "Arrastra con el ratón, Esc para guardar",
-                "Arrastra con el ratón, Esc para guardar");
-        text("utilitiesextras.configuration.client.potionMovable",
-                "Allow moving with a key",
-                "Permitir moverlo con una tecla",
-                "Permitir moverlo con una tecla",
-                "Permitir moverlo con una tecla");
-        text("utilitiesextras.configuration.client.potionMovable.tooltip",
-                "Press H to drag the potion HUD.",
-                "Pulsa H para arrastrar el HUD de pociones.",
-                "Pulsa H para arrastrar el HUD de pociones.",
-                "Pulsa H para arrastrar el HUD de pociones.");
+                "Edit HUDs",
+                "Editar los HUD",
+                "Editar los HUD",
+                "Editar los HUD");
+        text("utilitiesextras.hudEdit.title",
+                "Edit HUDs",
+                "Editar los HUD",
+                "Editar los HUD",
+                "Editar los HUD");
+        text("utilitiesextras.hudEdit.help",
+                "Drag to move, gear or right click for options, Esc to save",
+                "Arrastra para mover, engranaje o clic derecho para opciones, Esc para guardar",
+                "Arrastra para mover, engranaje o clic derecho para opciones, Esc para guardar",
+                "Arrastra para mover, engranaje o clic derecho para opciones, Esc para guardar");
+        text("utilitiesextras.hudEdit.potion",
+                "Potions",
+                "Pociones",
+                "Pociones",
+                "Pociones");
+        text("utilitiesextras.hudEdit.armor",
+                "Armor and items",
+                "Armadura y objetos",
+                "Armadura y objetos",
+                "Armadura y objetos");
+        text("utilitiesextras.hudEdit.target",
+                "Target panel",
+                "Panel del objetivo",
+                "Panel del objetivo",
+                "Panel del objetivo");
+        text("utilitiesextras.hudEdit.cat",
+                "Spinning cat (uiia)",
+                "Gato que gira (uiia)",
+                "Gato que gira (uiia)",
+                "Gato que gira (uiia)");
+        text("utilitiesextras.hudEdit.numbers",
+                "Damage numbers",
+                "Números de daño",
+                "Números de daño",
+                "Números de daño");
+        text("utilitiesextras.hudEdit.disabled",
+                "%s (off)",
+                "%s (desactivado)",
+                "%s (desactivado)",
+                "%s (desactivado)");
+        text("utilitiesextras.hudEdit.reset",
+                "Reset position",
+                "Restablecer posición",
+                "Restablecer posición",
+                "Restablecer posición");
         text("utilitiesextras.configuration.client.potionInventoryOffsetX",
                 "Inventory offset X",
                 "Desplazamiento X en inventario",
@@ -1940,16 +2015,6 @@ public class ModLanguageProvider extends LanguageProvider {
                 "Distancia desde arriba.",
                 "Distancia desde arriba.",
                 "Distancia desde arriba.");
-        text("utilitiesextras.configuration.client.armorMovable",
-                "Allow moving with a key",
-                "Permitir moverlo con una tecla",
-                "Permitir moverlo con una tecla",
-                "Permitir moverlo con una tecla");
-        text("utilitiesextras.configuration.client.armorMovable.tooltip",
-                "Press H to drag the armor HUD.",
-                "Pulsa H para arrastrar el HUD de armadura.",
-                "Pulsa H para arrastrar el HUD de armadura.",
-                "Pulsa H para arrastrar el HUD de armadura.");
         text("utilitiesextras.configuration.twilightDeepslate",
                 "Twilight deepslate",
                 "Pizarra profunda en el Bosque Crepuscular",
@@ -2858,6 +2923,21 @@ public class ModLanguageProvider extends LanguageProvider {
                 "Radio de baile del tocadiscos",
                 "Radio de baile del tocadiscos",
                 "Radio de baile del tocadiscos");
+        text("utilitiesextras.configuration.catSpinAnchor",
+                "Cat image anchor",
+                "Anclaje de la imagen del gato",
+                "Anclaje de la imagen del gato",
+                "Anclaje de la imagen del gato");
+        text("utilitiesextras.configuration.catSpinOffsetX",
+                "Cat image X offset",
+                "Desplazamiento X de la imagen del gato",
+                "Desplazamiento X de la imagen del gato",
+                "Desplazamiento X de la imagen del gato");
+        text("utilitiesextras.configuration.catSpinOffsetY",
+                "Cat image Y offset",
+                "Desplazamiento Y de la imagen del gato",
+                "Desplazamiento Y de la imagen del gato",
+                "Desplazamiento Y de la imagen del gato");
         text("utilitiesextras.configuration.catSpinOverlay",
                 "Spinning cat overlay",
                 "Imagen del gato en pantalla",

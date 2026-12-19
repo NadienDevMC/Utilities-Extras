@@ -13,6 +13,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.client.extensions.common.IClientMobEffectExtensions;
 
@@ -65,7 +66,7 @@ public final class PotionHud {
 
     static void renderLayer(GuiGraphics graphics, DeltaTracker delta) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.options.hideGui || mc.getDebugOverlay().showDebugScreen()) {
+        if (mc.options.hideGui || mc.getDebugOverlay().showDebugScreen() || mc.screen instanceof HudEditScreen) {
             return;
         }
         // En las pantallas con inventario se dibuja desde el evento de la pantalla, para que no quede oscurecido.
@@ -89,7 +90,7 @@ public final class PotionHud {
     public static List<Rect2i> areas() {
         List<Rect2i> areas = new ArrayList<>();
         if (ClientConfig.SPEC.isLoaded() && ClientConfig.POTION_IN_INVENTORY.get()) {
-            for (Slot slot : layout()) {
+            for (Slot slot : layout(false)) {
                 areas.add(slot.area());
             }
         }
@@ -104,14 +105,27 @@ public final class PotionHud {
                 && ClientConfig.POTION_CENTER_WITH_JEI.get() && ModList.get().isLoaded("jei");
     }
 
-    static List<Rect2i> slotAreas() {
-        return layout().stream().map(Slot::area).toList();
+    /** Para el editor de HUD: sin efectos activos dibuja dos de muestra. Devuelve la zona ocupada. */
+    static Rect2i drawPreview(GuiGraphics graphics) {
+        int left = Integer.MAX_VALUE;
+        int top = Integer.MAX_VALUE;
+        int right = 0;
+        int bottom = 0;
+        for (Slot slot : layout(true)) {
+            drawSlot(graphics, slot);
+            Rect2i area = slot.area();
+            left = Math.min(left, area.getX());
+            top = Math.min(top, area.getY());
+            right = Math.max(right, area.getX() + area.getWidth());
+            bottom = Math.max(bottom, area.getY() + area.getHeight());
+        }
+        return new Rect2i(left, top, right - left, bottom - top);
     }
 
-    private static List<Slot> layout() {
+    private static List<Slot> layout(boolean preview) {
         Minecraft mc = Minecraft.getInstance();
         List<Slot> slots = new ArrayList<>();
-        if (mc.player == null || !ClientConfig.POTION_ENABLED.get() || mc.player.getActiveEffects().isEmpty()) {
+        if (mc.player == null || !preview && (!ClientConfig.POTION_ENABLED.get() || mc.player.getActiveEffects().isEmpty())) {
             return slots;
         }
         List<MobEffectInstance> good = new ArrayList<>();
@@ -120,6 +134,10 @@ public final class PotionHud {
             if (effect.showIcon() && IClientMobEffectExtensions.of(effect).isVisibleInGui(effect)) {
                 (effect.getEffect().value().getCategory() == MobEffectCategory.HARMFUL ? bad : good).add(effect);
             }
+        }
+        if (preview && good.isEmpty() && bad.isEmpty()) {
+            good.add(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 1800));
+            bad.add(new MobEffectInstance(MobEffects.POISON, 600));
         }
         int size = ClientConfig.POTION_BOX_SIZE.get();
         int perRow = ClientConfig.POTION_PER_ROW.get();
@@ -143,7 +161,7 @@ public final class PotionHud {
     }
 
     static void draw(GuiGraphics graphics) {
-        for (Slot slot : layout()) {
+        for (Slot slot : layout(false)) {
             drawSlot(graphics, slot);
         }
     }

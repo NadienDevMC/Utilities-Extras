@@ -29,9 +29,6 @@ public final class ArmorStatusHud {
         }
     }
 
-    /** Zona dibujada la última vez, para poder arrastrarlo. */
-    static Rect2i lastArea;
-
     private ArmorStatusHud() {
     }
 
@@ -39,13 +36,27 @@ public final class ArmorStatusHud {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
         if (player == null || player.isSpectator() || !ClientConfig.ARMOR_ENABLED.get()
-                || mc.options.hideGui || mc.getDebugOverlay().showDebugScreen()) {
+                || mc.options.hideGui || mc.getDebugOverlay().showDebugScreen() || mc.screen instanceof HudEditScreen) {
             return;
         }
-        lastArea = null;
+        draw(graphics, false);
+    }
+
+    /**
+     * Dibuja el HUD y devuelve la zona ocupada ({@code null} si no hay nada que mostrar).
+     * Con {@code preview}, sin equipo se usa una armadura de muestra.
+     */
+    static Rect2i draw(GuiGraphics graphics, boolean preview) {
+        Minecraft mc = Minecraft.getInstance();
+        LocalPlayer player = mc.player;
         List<Entry> entries = collect(player, mc.font);
+        if (entries.isEmpty() && preview) {
+            for (var item : List.of(Items.DIAMOND_HELMET, Items.DIAMOND_CHESTPLATE, Items.DIAMOND_LEGGINGS, Items.DIAMOND_BOOTS)) {
+                entries.add(entry(player, new ItemStack(item), mc.font));
+            }
+        }
         if (entries.isEmpty()) {
-            return;
+            return null;
         }
 
         boolean vertical = ClientConfig.ARMOR_ORIENTATION.get() == ClientConfig.Orientation.VERTICAL;
@@ -70,7 +81,7 @@ public final class ArmorStatusHud {
 
         int x = anchor.x(graphics.guiWidth(), width, ClientConfig.ARMOR_OFFSET_X.get());
         int y = anchor.y(graphics.guiHeight(), height, ClientConfig.ARMOR_OFFSET_Y.get());
-        lastArea = new Rect2i(x, y, width, height);
+        Rect2i area = new Rect2i(x, y, width, height);
         // En vertical y pegado a la derecha, el icono va a la derecha y el texto a su izquierda.
         boolean mirrored = vertical && anchor.isRight();
         for (Entry entry : entries) {
@@ -82,6 +93,7 @@ public final class ArmorStatusHud {
                 x += entry.width() + PADDING * 2;
             }
         }
+        return area;
     }
 
     private static void drawEntry(GuiGraphics graphics, Font font, Entry entry, int x, int y, int rowHeight, boolean mirrored) {

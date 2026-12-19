@@ -1,5 +1,6 @@
 package nadiendev.utilitiesextras.content;
 
+import nadiendev.utilitiesextras.client.HudAnchor;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /** Config del módulo content. Los valores se leen en el momento: recargan solos. */
@@ -34,6 +35,9 @@ public final class ContentConfig {
     public static final ModConfigSpec.BooleanValue CAT_SPIN;
     public static final ModConfigSpec.IntValue CAT_SPIN_COOLDOWN_SECONDS;
     public static final ModConfigSpec.BooleanValue CAT_SPIN_OVERLAY;
+    public static final ModConfigSpec.EnumValue<HudAnchor> CAT_SPIN_ANCHOR;
+    public static final ModConfigSpec.IntValue CAT_SPIN_OFFSET_X;
+    public static final ModConfigSpec.IntValue CAT_SPIN_OFFSET_Y;
     public static final ModConfigSpec.BooleanValue CAT_SPIN_RANDOM;
     public static final ModConfigSpec.IntValue CAT_SPIN_JUKEBOX_RADIUS;
 
@@ -72,6 +76,9 @@ public final class ContentConfig {
         CAT_SPIN = client.define("catSpin", true);
         CAT_SPIN_COOLDOWN_SECONDS = client.defineInRange("catSpinCooldownSeconds", 60, 3, 3600);
         CAT_SPIN_OVERLAY = client.define("catSpinOverlay", true);
+        CAT_SPIN_ANCHOR = client.defineEnum("catSpinAnchor", HudAnchor.BOTTOM_RIGHT);
+        CAT_SPIN_OFFSET_X = client.defineInRange("catSpinOffsetX", 4, -4000, 4000);
+        CAT_SPIN_OFFSET_Y = client.defineInRange("catSpinOffsetY", 4, -4000, 4000);
         CAT_SPIN_RANDOM = client.define("catSpinRandom", false);
         CAT_SPIN_JUKEBOX_RADIUS = client.defineInRange("catSpinJukeboxRadius", 16, 1, 64);
         CLIENT_SPEC = client.build();

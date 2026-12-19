@@ -3,6 +3,7 @@ package nadiendev.utilitiesextras.tweaks;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import com.mojang.logging.LogUtils;
 import nadiendev.utilitiesextras.command.ModCommands;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -26,6 +27,7 @@ import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import org.slf4j.Logger;
 
 import javax.annotation.Nullable;
 import java.util.Comparator;
@@ -43,6 +45,8 @@ public final class RandomTeleport {
     private static final TicketType<ChunkPos> TICKET =
             TicketType.create("utilitiesextras_rtp", Comparator.comparingLong(ChunkPos::toLong));
     private static final int TIMEOUT_TICKS = 600;
+    private static final int PICKS_PER_ATTEMPT = 64;
+    private static final Logger LOGGER = LogUtils.getLogger();
 
     private static final Map<UUID, Search> SEARCHES = new HashMap<>();
     private static final Map<UUID, Long> COOLDOWNS = new HashMap<>();
@@ -55,6 +59,11 @@ public final class RandomTeleport {
         private int z;
         private int attempts;
         private int waited;
+        private int outsideBorder;
+        private int ocean;
+        private int claimed;
+        private int timeouts;
+        private int unsafe;
 
         private Search(ResourceKey<Level> dimension) {
             this.dimension = dimension;
@@ -129,6 +138,11 @@ public final class RandomTeleport {
     private static boolean advance(ServerPlayer player, ServerLevel level, Search search) {
         if (search.chunk == null) {
             if (search.attempts >= TweaksConfig.RTP_ATTEMPTS.get()) {
+                WorldBorder border = level.getWorldBorder();
+                LOGGER.warn("/rtp found nothing for {} in {}: attempts={}, chunk timeouts={}, unsafe chunks={}, "
+                                + "outside border={}, ocean={}, claimed={}, border size={}, center={},{}",
+                        player.getScoreboardName(), search.dimension.location(), search.attempts, search.timeouts, search.unsafe,
+                        search.outsideBorder, search.ocean, search.claimed, border.getSize(), border.getCenterX(), border.getCenterZ());
                 player.sendSystemMessage(Component.translatable("utilitiesextras.rtp.failed"));
                 return true;
             }
@@ -139,12 +153,14 @@ public final class RandomTeleport {
         LevelChunk chunk = level.getChunkSource().getChunkNow(search.chunk.x, search.chunk.z);
         if (chunk == null) {
             if (++search.waited > TIMEOUT_TICKS) {
+                search.timeouts++;
                 release(level, search);
             }
             return false;
         }
         BlockPos target = findSafePos(level, chunk, search.x, search.z);
         if (target == null) {
+            search.unsafe++;
             release(level, search);
             return false;
         }
@@ -157,32 +173,44 @@ public final class RandomTeleport {
         return true;
     }
 
-    /** Filtros baratos (borde, bioma, claims) antes de pedir el chunk. */
+    /**
+     * Filtros baratos (borde, océano, claims) antes de pedir el chunk. Los descartes no gastan intentos:
+     * se prueban varios puntos y solo cuenta el chunk que de verdad se carga.
+     */
     private static void pickCandidate(ServerLevel level, Search search) {
         WorldBorder border = level.getWorldBorder();
-        int max = TweaksConfig.RTP_MAX_RADIUS.get();
-        int min = Math.min(TweaksConfig.RTP_MIN_RADIUS.get(), max);
-        double angle = level.random.nextDouble() * Math.PI * 2;
-        double radius = Math.sqrt(min * (double) min + level.random.nextDouble() * (max * (double) max - min * (double) min));
-        int x = (int) Math.floor(border.getCenterX() + Math.cos(angle) * radius);
-        int z = (int) Math.floor(border.getCenterZ() + Math.sin(angle) * radius);
-        BlockPos surface = new BlockPos(x, level.getSeaLevel(), z);
-        if (!border.isWithinBounds(surface)) {
+        // El radio se recorta al borde del mundo: con un borde menor que la config no habría ningún punto válido.
+        int max = (int) Math.max(1, Math.min(TweaksConfig.RTP_MAX_RADIUS.get(), border.getSize() / 2 - 16));
+        int min = Math.min(TweaksConfig.RTP_MIN_RADIUS.get(), max / 2);
+        boolean claims = TweaksConfig.RTP_AVOID_CLAIMS.get() && ModList.get().isLoaded("ftbchunks");
+        for (int i = 0; i < PICKS_PER_ATTEMPT; i++) {
+            double angle = level.random.nextDouble() * Math.PI * 2;
+            double radius = Math.sqrt(min * (double) min + level.random.nextDouble() * (max * (double) max - min * (double) min));
+            int x = (int) Math.floor(border.getCenterX() + Math.cos(angle) * radius);
+            int z = (int) Math.floor(border.getCenterZ() + Math.sin(angle) * radius);
+            BlockPos surface = new BlockPos(x, level.getSeaLevel(), z);
+            if (!border.isWithinBounds(surface)) {
+                search.outsideBorder++;
+                continue;
+            }
+            // En el último punto se acepta el océano: puede haber islas y es mejor que no cargar nada.
+            if (i < PICKS_PER_ATTEMPT - 1
+                    && level.getUncachedNoiseBiome(x >> 2, surface.getY() >> 2, z >> 2).is(BiomeTags.IS_OCEAN)) {
+                search.ocean++;
+                continue;
+            }
+            ChunkPos chunk = new ChunkPos(surface);
+            if (claims && FtbClaims.isClaimed(level.dimension(), chunk)) {
+                search.claimed++;
+                continue;
+            }
+            search.x = x;
+            search.z = z;
+            search.chunk = chunk;
+            search.waited = 0;
+            level.getChunkSource().addRegionTicket(TICKET, chunk, 0, chunk);
             return;
         }
-        if (level.getUncachedNoiseBiome(x >> 2, surface.getY() >> 2, z >> 2).is(BiomeTags.IS_OCEAN)) {
-            return;
-        }
-        ChunkPos chunk = new ChunkPos(surface);
-        if (TweaksConfig.RTP_AVOID_CLAIMS.get() && ModList.get().isLoaded("ftbchunks")
-                && FtbClaims.isClaimed(level.dimension(), chunk)) {
-            return;
-        }
-        search.x = x;
-        search.z = z;
-        search.chunk = chunk;
-        search.waited = 0;
-        level.getChunkSource().addRegionTicket(TICKET, chunk, 0, chunk);
     }
 
     private static void release(@Nullable ServerLevel level, Search search) {
@@ -192,8 +220,24 @@ public final class RandomTeleport {
         search.chunk = null;
     }
 
+    /** Revisa todo el chunk ya cargado, empezando por la columna elegida, en vez de descartarlo por un solo bloque. */
     @Nullable
     private static BlockPos findSafePos(ServerLevel level, LevelChunk chunk, int x, int z) {
+        ChunkPos chunkPos = chunk.getPos();
+        WorldBorder border = level.getWorldBorder();
+        for (int i = 0; i < 256; i++) {
+            int localX = ((x & 15) + i) & 15;
+            int localZ = ((z & 15) + i / 16) & 15;
+            BlockPos pos = findSafeColumn(level, chunk, chunkPos.getMinBlockX() + localX, chunkPos.getMinBlockZ() + localZ);
+            if (pos != null && border.isWithinBounds(pos)) {
+                return pos;
+            }
+        }
+        return null;
+    }
+
+    @Nullable
+    private static BlockPos findSafeColumn(ServerLevel level, LevelChunk chunk, int x, int z) {
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         if (level.dimensionType().hasCeiling()) {
             int top = level.getMinBuildHeight() + level.getLogicalHeight() - 3;
